@@ -4,7 +4,7 @@
   const { dist, clamp } = DL;
 
   const UNIT_TYPES = {
-    rifle: { name: 'Rifle squad', dots: 8, speed: 34, range: 250, sight: 400, acc: 0.055, fireEvery: 1.1 },
+    rifle: { name: 'Rifle squad', dots: 8, speed: 34, range: 250, sight: 260, hillSight: 1.15, acc: 0.055, fireEvery: 1.1 },
     // future: mg, mortar, vehicle ...
   };
 
@@ -41,7 +41,7 @@
     for (let team = 0; team < 2; team++) {
       const brain = B.brains[team];
       const sp = map.spawn[team];
-      B.officers.push({ team, x: sp.x + (team === 0 ? -60 : 60), y: sp.y, brain, nextThink: 2 + team * 0.7, prevPlan: null, lastDecision: null, knowledge: null });
+      B.officers.push({ team, x: sp.x + (team === 0 ? -60 : 60), y: sp.y, brain, nextThink: 2, prevPlan: null, lastDecision: null, knowledge: null });
       for (let i = 0; i < nSquads; i++) {
         const frac = rng.range(0.6, 1.0);
         const ut = UNIT_TYPES.rifle;
@@ -87,7 +87,7 @@
     for (const a of B.dots) {
       if (!a.alive) continue;
       const ut = UNIT_TYPES[a.squad.unitType];
-      let sight = ut.sight * (map.onHill(a.x, a.y) ? 1.3 : 1);
+      let sight = ut.sight * (map.onHill(a.x, a.y) ? (ut.hillSight || 1.15) : 1);
       if (a.squad.state === 'Move') sight *= 1;
       for (const b of B.dots) {
         if (!b.alive || b.team === a.team || b.visibleToEnemy) continue;

@@ -11,7 +11,7 @@
     B: null, terrain: null,
     paused: true, speed: 0.5, autoPause: true, cones: false, hideBrains: false,
     cam: { x: 1800, y: 1100, zoom: 0.4 },
-    selected: null, showPlan: true,
+    selected: null, showPlan: true, thinkQueue: [], queued: null,
     acc: 0, last: 0,
     rounds: [], // AD round results
     judgments: loadJudgments(),
@@ -39,6 +39,7 @@
     S.B = DL.Sim.createBattle({ seed: S.seed, mode: S.mode, round: S.round, squads: S.squads, brains: S.brains });
     S.terrain = DL.Render.buildTerrain(S.B.map);
     S.selected = null;
+    S.thinkQueue = []; S.queued = null;
     S.paused = false;
     S.ended = false;
     $('scorecard').classList.add('hidden');
@@ -150,7 +151,11 @@
     const el = $('think');
     if (!dec) { el.classList.add('hidden'); return; }
     el.classList.remove('hidden');
-    el.innerHTML = thinkHTML(dec);
+    el.classList.toggle('t0', dec.team === 0);
+    el.classList.toggle('t1', dec.team === 1);
+    let q = '';
+    if (S.queued && S.thinkQueue.length) q = '<div class="queue">⏭️ ' + S.thinkQueue.length + ' 🧠</div>';
+    el.innerHTML = q + thinkHTML(dec);
     el.querySelectorAll('.judge button').forEach(b => b.onclick = () => { judge(dec, b.dataset.v); });
     const ni = $('noteInput');
     if (ni) ni.onchange = () => { const k = jkey(dec); S.judgments[k] = S.judgments[k] || {}; S.judgments[k].note = ni.value; saveJudgments(); renderTimeline(); };
@@ -280,6 +285,25 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
 
+  // Show the next queued officer decision (either side) and pause on it.
+  function presentQueued() {
+    const dec = S.thinkQueue.shift();
+    if (!dec) { S.queued = null; return false; }
+    S.queued = dec;
+    S.selected = dec;
+    S.paused = true; updatePauseBtn();
+    if (window.innerWidth <= 820) { $('side').classList.remove('collapsed'); document.body.classList.remove('panel-collapsed'); $('btnPanelOpen').classList.add('hidden'); resize(); }
+    renderTimeline(); renderThink();
+    if (window.innerWidth <= 820) $('think').scrollIntoView({ block: 'nearest' });
+    return true;
+  }
+  // Resume: if more decisions are waiting in the queue, show the next one instead of running.
+  function resumeOrNext() {
+    if (S.thinkQueue.length && S.autoPause) { presentQueued(); return; }
+    S.queued = null;
+    S.paused = false; S.selected = null; updatePauseBtn(); renderThink();
+  }
+
   // ---------- loop ----------
   const DT = 0.1;
   function frame(ts) {
@@ -293,11 +317,13 @@
         DL.Sim.step(B, DT);
         S.acc -= DT;
         if (B.pendingThink.length) {
-          const dec = B.pendingThink[B.pendingThink.length - 1];
+          for (const d of B.pendingThink) S.thinkQueue.push(d);
           B.pendingThink.length = 0;
-          S.selected = null;
+          if (S.autoPause && S.thinkQueue[0].time > 1.5) { presentQueued(); S.acc = 0; break; }
+          // auto-pause off: show the newest decision, drop nothing from the timeline
+          S.queued = null; S.selected = null;
+          S.thinkQueue.length = 0;
           renderTimeline(); renderThink();
-          if (S.autoPause && dec.time > 1.5) { S.paused = true; updatePauseBtn(); S.acc = 0; break; }
         }
         if (B.over) break;
       }
@@ -317,13 +343,17 @@
   }
 
   // ---------- controls ----------
-  $('btnPause').onclick = () => { S.paused = !S.paused; if (!S.paused) S.selected = null; updatePauseBtn(); renderThink(); };
+  $('btnPause').onclick = () => { if (S.paused) resumeOrNext(); else { S.paused = true; updatePauseBtn(); } };
   $('btnStep').onclick = () => {
     const B = S.B; if (!B) return;
     if (B.over) { if (!S.ended) showScorecard(); return; }
     S.paused = true; S.selected = null; updatePauseBtn();
-    for (let i = 0; i < 10 && !B.over; i++) DL.Sim.step(B, DT);
-    B.pendingThink.length = 0;
+    S.thinkQueue.length = 0; S.queued = null;
+    for (let i = 0; i < 10 && !B.over; i++) {
+      DL.Sim.step(B, DT);
+      if (B.pendingThink.length) { for (const d of B.pendingThink) S.thinkQueue.push(d); B.pendingThink.length = 0; }
+    }
+    if (S.thinkQueue.length) presentQueued();
     if (B.over && !S.ended) showScorecard();
     renderTimeline(); renderThink(); updateHud();
   };
