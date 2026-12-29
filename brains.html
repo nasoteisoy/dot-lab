@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+<title>Dot Lab · Brain examples</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0f172a; color: #e5e7eb; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #111827; border-bottom: 1px solid #1f2937; }
+  header a { color: #e5e7eb; text-decoration: none; background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 5px 10px; }
+  h1 { font-size: 20px; margin: 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; padding: 14px; }
+  .card { background: #111827; border: 1px solid #334155; border-radius: 14px; padding: 12px; position: relative; }
+  .card h2 { margin: 0 0 6px; font-size: 18px; display: flex; justify-content: space-between; align-items: center; }
+  .card svg { width: 100%; height: auto; background: #0b1220; border-radius: 10px; }
+  .card canvas { width: 100%; height: 170px; background: #6f8f4a; border-radius: 10px; margin-top: 8px; display: block; }
+  .later { position: absolute; top: 10px; right: 12px; background: #78350f; color: #fde68a; border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+  .used { background: #064e3b; color: #a7f3d0; border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+  .state { fill: #1e293b; stroke: #64748b; stroke-width: 2; }
+  .state.on { fill: #2563eb; stroke: #93c5fd; }
+  .lbl { fill: #e5e7eb; font: 600 13px system-ui, sans-serif; text-anchor: middle; }
+  .small { fill: #94a3b8; font: 11px system-ui, sans-serif; text-anchor: middle; }
+  .arrow { stroke: #94a3b8; stroke-width: 1.6; fill: none; marker-end: url(#ah); }
+  .layers { margin: 0 14px 20px; }
+  .layers .flow { display: flex; gap: 10px; align-items: stretch; flex-wrap: wrap; }
+  .layer { flex: 1 1 220px; background: #0b1220; border: 1px solid #334155; border-radius: 12px; padding: 10px; text-align: center; }
+  .layer .big { font-size: 34px; }
+  .layer ul { list-style: none; padding: 0; margin: 6px 0 0; font-size: 14px; text-align: left; display: inline-block; }
+  .arrowbig { align-self: center; font-size: 28px; color: #facc15; }
+  .bars div { display: grid; grid-template-columns: 28px 1fr 40px; gap: 6px; align-items: center; font-size: 13px; margin: 3px 0; }
+  .bar { height: 12px; background: #1f2937; border-radius: 6px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: #64748b; transition: width .3s; }
+  .bars .chosen .bar i { background: #facc15; }
+  .bars .chosen { outline: 2px solid #facc15; border-radius: 6px; }
+  #fsmNow, #utilNow { font-size: 22px; }
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">⬅️ 🔬 Dot Lab</a>
+  <h1>🧠 Brain examples</h1>
+</header>
+
+<section class="grid">
+  <!-- 1. Squad FSM -->
+  <div class="card">
+    <h2><span>1️⃣ Squad FSM</span><span class="used">✅ used for squads</span></h2>
+    <svg viewBox="0 0 340 230" id="fsmSvg">
+      <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+      <path class="arrow" d="M95,50 C130,30 200,30 235,50"/>
+      <path class="arrow" d="M235,70 C200,90 130,90 95,70"/>
+      <path class="arrow" d="M70,82 L70,140"/>
+      <path class="arrow" d="M270,82 L270,140"/>
+      <path class="arrow" d="M100,160 L235,160"/>
+      <path class="arrow" d="M235,180 C200,200 130,200 100,180"/>
+      <path class="arrow" d="M80,185 C60,210 250,225 280,185"/>
+      <g id="st-Move"><rect class="state" x="25" y="40" width="80" height="40" rx="10"/><text class="lbl" x="65" y="65">🚶 Move</text></g>
+      <g id="st-Hold"><rect class="state" x="235" y="40" width="80" height="40" rx="10"/><text class="lbl" x="275" y="65">⏸️ Hold</text></g>
+      <g id="st-Suppress"><rect class="state" x="20" y="142" width="100" height="40" rx="10"/><text class="lbl" x="70" y="167">💥 Suppress</text></g>
+      <g id="st-Assault"><rect class="state" x="230" y="142" width="90" height="40" rx="10"/><text class="lbl" x="275" y="167">⚔️ Assault</text></g>
+      <g id="st-FallBack"><rect class="state" x="125" y="95" width="95" height="36" rx="10"/><text class="lbl" x="172" y="118">↩️ Fall Back</text></g>
+      <text class="small" x="170" y="26">📍 arrived</text>
+      <text class="small" x="170" y="104">new order</text>
+      <text class="small" x="170" y="156">enemy pinned</text>
+      <text class="small" x="40" y="118">👁️ enemy</text>
+      <text class="small" x="170" y="222">💔 morale low</text>
+    </svg>
+    <canvas id="fsmCanvas" width="600" height="340"></canvas>
+    <div style="text-align:center;margin-top:6px">Now: <span id="fsmNow">🚶</span></div>
+  </div>
+
+  <!-- 2. Officer Utility AI -->
+  <div class="card">
+    <h2><span>2️⃣ Officer Utility AI</span><span class="used">✅ used for officers</span></h2>
+    <svg viewBox="0 0 340 230">
+      <defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+      <rect x="10" y="80" width="80" height="60" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+      <text class="lbl" x="50" y="105">👀 Sees</text><text class="small" x="50" y="124">👻 👥 🚩</text>
+      <rect x="120" y="15" width="110" height="200" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+      <text class="lbl" x="175" y="36">⚖️ Score plans</text>
+      <text class="small" x="175" y="60">⬆️ Main L</text>
+      <text class="small" x="175" y="80">➡️ Main C</text>
+      <text class="small" x="175" y="100">⬇️ Main R</text>
+      <text class="small" x="175" y="120">🛡️ Hold</text>
+      <text class="small" x="175" y="140">↪️ Flank</text>
+      <text class="small" x="175" y="160">🪑 Reserve</text>
+      <text class="small" x="175" y="180">↩️ Fall back</text>
+      <text class="small" x="175" y="202">🧬 × personality</text>
+      <rect x="258" y="80" width="74" height="60" rx="10" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/>
+      <text class="lbl" x="295" y="105">🏆 Pick</text><text class="small" x="295" y="124">top score</text>
+      <line x1="90" y1="110" x2="118" y2="110" stroke="#94a3b8" stroke-width="2" marker-end="url(#ah2)"/>
+      <line x1="230" y1="110" x2="256" y2="110" stroke="#94a3b8" stroke-width="2" marker-end="url(#ah2)"/>
+    </svg>
+    <div class="bars" id="utilBars" style="margin-top:8px"></div>
+    <canvas id="utilCanvas" width="600" height="340"></canvas>
+    <div style="text-align:center;margin-top:6px">Pick: <span id="utilNow">➡️</span></div>
+  </div>
+
+  <!-- 3. Behavior tree -->
+  <div class="card">
+    <h2><span>3️⃣ Behavior Tree</span></h2>
+    <span class="later">⏳ maybe later</span>
+    <svg viewBox="0 0 340 230">
+      <line x1="170" y1="50" x2="80" y2="100" stroke="#64748b" stroke-width="2"/>
+      <line x1="170" y1="50" x2="170" y2="100" stroke="#64748b" stroke-width="2"/>
+      <line x1="170" y1="50" x2="260" y2="100" stroke="#64748b" stroke-width="2"/>
+      <line x1="80" y1="130" x2="45" y2="180" stroke="#64748b" stroke-width="2"/>
+      <line x1="80" y1="130" x2="115" y2="180" stroke="#64748b" stroke-width="2"/>
+      <line x1="260" y1="130" x2="225" y2="180" stroke="#64748b" stroke-width="2"/>
+      <line x1="260" y1="130" x2="295" y2="180" stroke="#64748b" stroke-width="2"/>
+      <rect x="140" y="20" width="60" height="32" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text class="lbl" x="170" y="41">❓ ?</text>
+      <rect x="52" y="100" width="56" height="30" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text class="lbl" x="80" y="120">➡️ →</text>
+      <rect x="142" y="100" width="56" height="30" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text class="lbl" x="170" y="120">💔 ↩️</text>
+      <rect x="232" y="100" width="56" height="30" rx="8" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text class="lbl" x="260" y="120">➡️ →</text>
+      <rect x="20" y="180" width="50" height="30" rx="8" fill="#0b1220" stroke="#475569" stroke-width="2"/><text class="lbl" x="45" y="200">💥</text>
+      <rect x="90" y="180" width="50" height="30" rx="8" fill="#0b1220" stroke="#475569" stroke-width="2"/><text class="lbl" x="115" y="200">⚔️</text>
+      <rect x="200" y="180" width="50" height="30" rx="8" fill="#0b1220" stroke="#475569" stroke-width="2"/><text class="lbl" x="225" y="200">👁️</text>
+      <rect x="270" y="180" width="50" height="30" rx="8" fill="#0b1220" stroke="#475569" stroke-width="2"/><text class="lbl" x="295" y="200">🚶</text>
+    </svg>
+    <ul style="font-size:14px">
+      <li>🌳 Priority list of "if this, do that"</li>
+      <li>👍 Easy to read top-down</li>
+      <li>👎 Hard to show <i>how much</i> it wanted each option</li>
+    </ul>
+  </div>
+
+  <!-- 4. GOAP -->
+  <div class="card">
+    <h2><span>4️⃣ GOAP (goal planning)</span></h2>
+    <span class="later">⏳ maybe later</span>
+    <svg viewBox="0 0 340 230">
+      <defs><marker id="ah3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#94a3b8"/></marker></defs>
+      <rect x="10" y="95" width="64" height="40" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text class="lbl" x="42" y="120">🎯 Goal</text>
+      <rect x="100" y="30" width="64" height="40" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text class="lbl" x="132" y="55">🚶 Move</text>
+      <rect x="100" y="95" width="64" height="40" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text class="lbl" x="132" y="120">💥 Pin</text>
+      <rect x="100" y="160" width="64" height="40" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text class="lbl" x="132" y="185">↪️ Flank</text>
+      <rect x="190" y="95" width="64" height="40" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/><text class="lbl" x="222" y="120">⚔️ Take</text>
+      <rect x="275" y="95" width="56" height="40" rx="10" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2"/><text class="lbl" x="303" y="120">🚩 ✅</text>
+      <line x1="74" y1="110" x2="98" y2="55" stroke="#94a3b8" stroke-width="2" marker-end="url(#ah3)"/>
+      <line x1="74" y1="115" x2="98" y2="115" stroke="#facc15" stroke-width="3" marker-end="url(#ah3)"/>
+      <line x1="74" y1="120" x2="98" y2="175" stroke="#94a3b8" stroke-width="2" marker-end="url(#ah3)"/>
+      <line x1="164" y1="115" x2="188" y2="115" stroke="#facc15" stroke-width="3" marker-end="url(#ah3)"/>
+      <line x1="254" y1="115" x2="273" y2="115" stroke="#facc15" stroke-width="3" marker-end="url(#ah3)"/>
+      <text class="small" x="170" y="222">chain of actions that reaches the goal</text>
+    </svg>
+    <ul style="font-size:14px">
+      <li>🧩 Plans a chain of steps to reach a goal</li>
+      <li>👍 Good for multi-step tricks</li>
+      <li>👎 Harder to judge why one chain beat another</li>
+    </ul>
+  </div>
+</section>
+
+<section class="card layers">
+  <h2><span>🧱 Layers</span></h2>
+  <div class="flow">
+    <div class="layer"><div class="big">⭐🧠</div><b>Officer</b><ul><li>⚖️ Utility scoring</li><li>👻 Only what his side sees</li><li>🧬 Personality weights</li><li>➡️ Gives squads roles</li></ul></div>
+    <div class="arrowbig">➜</div>
+    <div class="layer"><div class="big">👥</div><b>Squads</b><ul><li>🔁 FSM</li><li>🚶 Move · ⏸️ Hold</li><li>💥 Suppress · ⚔️ Assault</li><li>↩️ Fall Back</li></ul></div>
+    <div class="arrowbig">➜</div>
+    <div class="layer"><div class="big">🔵🔴</div><b>Dots</b><ul><li>🚶 Move to slot</li><li>🔫 Shoot in view cone</li><li>🪨 Take cover</li><li>📌 Get pinned</li></ul></div>
+  </div>
+</section>
+
+<script>
+// ---- tiny live demos (self-contained) ----
+const ICON = { Move: '🚶', Hold: '⏸️', Suppress: '💥', Assault: '⚔️', FallBack: '↩️' };
+
+// FSM demo: blue squad vs red squad, cycles through states
+(function () {
+  const cv = document.getElementById('fsmCanvas'), c = cv.getContext('2d');
+  const blue = [], red = [];
+  for (let i = 0; i < 6; i++) { blue.push({ x: 60 + (i % 3) * 14, y: 140 + Math.floor(i / 3) * 16, hp: 1 }); red.push({ x: 520 - (i % 3) * 14, y: 140 + Math.floor(i / 3) * 16, hp: 1 }); }
+  let state = 'Move', t = 0, redSupp = 0, shots = [];
+  const order = ['Move', 'Hold', 'Suppress', 'Assault', 'FallBack'];
+  function setState(s) {
+    state = s;
+    document.querySelectorAll('#fsmSvg .state').forEach(e => e.classList.remove('on'));
+    const g = document.getElementById('st-' + s); if (g) g.querySelector('rect').classList.add('on');
+    document.getElementById('fsmNow').textContent = ICON[s] + ' ' + s;
+  }
+  setState('Move');
+  let last = performance.now();
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    t += dt;
+    const bx = blue.reduce((s, d) => s + d.x, 0) / blue.length;
+    if (state === 'Move') { blue.forEach(d => d.x += 40 * dt); if (bx > 250) setState('Suppress'); }
+    else if (state === 'Suppress') { redSupp += dt * 0.5; if (t > 3) { t = 0; setState('Assault'); } }
+    else if (state === 'Assault') { blue.forEach(d => d.x += 45 * dt); if (bx > 420) { setState('FallBack'); } }
+    else if (state === 'FallBack') { blue.forEach(d => d.x -= 50 * dt); if (bx < 120) { redSupp = 0; setState('Hold'); } }
+    else if (state === 'Hold') { if (t > 2.5) { t = 0; setState('Move'); } }
+    if (state === 'Hold' && t < 0.05) t = 0;
+    // shots
+    if (Math.random() < dt * 8 && (state === 'Suppress' || state === 'Assault')) shots.push({ x0: bx, y0: 150, x1: 510, y1: 150 + (Math.random() - 0.5) * 30, life: 0.15, col: '#bfdbfe' });
+    if (Math.random() < dt * 6) shots.push({ x0: 510, y0: 150, x1: bx, y1: 150 + (Math.random() - 0.5) * 30, life: 0.15, col: '#fecaca' });
+    shots.forEach(s => s.life -= dt); shots = shots.filter(s => s.life > 0);
+
+    c.fillStyle = '#6f8f4a'; c.fillRect(0, 0, 600, 340);
+    c.fillStyle = '#4f7d3a'; c.beginPath(); c.ellipse(300, 270, 90, 40, 0, 0, 7); c.fill();
+    c.fillStyle = '#6b6b5a'; c.fillRect(380, 60, 14, 90);
+    shots.forEach(s => { c.strokeStyle = s.col; c.lineWidth = 2; c.beginPath(); c.moveTo(s.x0, s.y0); c.lineTo(s.x1, s.y1); c.stroke(); });
+    blue.forEach(d => { c.fillStyle = '#3b82f6'; c.beginPath(); c.arc(d.x, d.y, 7, 0, 7); c.fill(); });
+    red.forEach(d => { c.fillStyle = '#ef4444'; c.beginPath(); c.arc(d.x, d.y, 7, 0, 7); c.fill(); });
+    c.font = '30px sans-serif'; c.textAlign = 'center';
+    c.fillText(ICON[state], bx, 100);
+    if (state === 'Suppress') { c.fillStyle = 'rgba(0,0,0,.4)'; c.fillRect(480, 110, 60, 8); c.fillStyle = '#facc15'; c.fillRect(480, 110, 60 * Math.min(1, redSupp), 8); }
+    if (redSupp > 0.6) { c.font = '26px sans-serif'; c.fillText('📌', 510, 105); }
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+
+// Utility demo: officer scores plans as situation changes
+(function () {
+  const cv = document.getElementById('utilCanvas'), c = cv.getContext('2d');
+  const plans = [
+    { id: 'L', icon: '⬆️', label: 'Main effort LEFT' },
+    { id: 'C', icon: '➡️', label: 'Main effort CENTER' },
+    { id: 'R', icon: '⬇️', label: 'Main effort RIGHT' },
+    { id: 'H', icon: '🛡️', label: 'Hold & overwatch' },
+    { id: 'F', icon: '↪️', label: 'Flank' },
+    { id: 'B', icon: '↩️', label: 'Fall back' },
+  ];
+  const bars = document.getElementById('utilBars');
+  bars.innerHTML = plans.map(p => '<div data-id="' + p.id + '"><span>' + p.icon + '</span><div class="bar"><i></i></div><span class="v"></span></div>').join('');
+  const squads = [{ y: 80 }, { y: 170 }, { y: 260 }];
+  let t = 0, last = performance.now(), target = { y: 170 }, pick = 'C';
+  function loop(now) {
+    const dt = Math.min(0.05, (now - last) / 1000); last = now;
+    t += dt;
+    // situation cycles: enemy appears on different lanes, losses grow
+    const phase = (t % 24) / 24;
+    const enemyLane = phase < 0.33 ? 60 : phase < 0.66 ? 280 : 170;
+    const losses = phase > 0.8 ? (phase - 0.8) * 4 : 0;
+    const scores = {
+      L: 0.4 + (enemyLane === 60 ? -0.1 : 0.25) + Math.sin(t) * 0.03,
+      C: 0.5 + (enemyLane === 170 ? -0.1 : 0.2),
+      R: 0.4 + (enemyLane === 280 ? -0.1 : 0.25) + Math.cos(t * 0.7) * 0.03,
+      H: 0.3 + (phase < 0.1 ? 0.3 : 0),
+      F: 0.35 + (enemyLane === 170 ? 0.3 : 0.05),
+      B: 0.05 + losses,
+    };
+    pick = Object.keys(scores).sort((a, b) => scores[b] - scores[a])[0];
+    plans.forEach(p => {
+      const row = bars.querySelector('[data-id="' + p.id + '"]');
+      row.querySelector('i').style.width = Math.max(0, scores[p.id]) * 100 / 1.1 + '%';
+      row.querySelector('.v').textContent = scores[p.id].toFixed(2);
+      row.classList.toggle('chosen', p.id === pick);
+    });
+    const pp = plans.find(p => p.id === pick);
+    document.getElementById('utilNow').textContent = pp.icon + ' ' + pp.label;
+
+    c.fillStyle = '#6f8f4a'; c.fillRect(0, 0, 600, 340);
+    c.fillStyle = '#4a86c5'; c.fillRect(300, 0, 26, 340);
+    c.fillStyle = '#9a7b52'; c.fillRect(296, enemyLane - 12, 34, 24);
+    c.font = '26px sans-serif'; c.textAlign = 'center'; c.fillText('🚩', 540, 176);
+    // blue squads move toward chosen lane
+    const ty = pick === 'L' ? 70 : pick === 'R' ? 270 : pick === 'B' ? null : 170;
+    squads.forEach((s, i) => {
+      const goal = pick === 'B' ? s.y : (ty + (i - 1) * 40);
+      s.y += (goal - s.y) * dt * 1.2;
+      s.x = (s.x || 80) + (pick === 'B' ? -30 : pick === 'H' ? 0 : 22) * dt;
+      if (s.x > 520) s.x = 80;
+      if (s.x < 40) s.x = 80;
+      for (let k = 0; k < 5; k++) { c.fillStyle = '#3b82f6'; c.beginPath(); c.arc(s.x + (k % 3) * 10, s.y + Math.floor(k / 3) * 10, 5, 0, 7); c.fill(); }
+    });
+    for (let k = 0; k < 6; k++) { c.fillStyle = '#ef4444'; c.beginPath(); c.arc(420 + (k % 3) * 10, enemyLane - 10 + Math.floor(k / 3) * 10, 5, 0, 7); c.fill(); }
+    // officer
+    c.save(); c.translate(40, 170); c.rotate(Math.PI / 4); c.fillStyle = '#3b82f6'; c.fillRect(-10, -10, 20, 20); c.restore();
+    c.fillText('⭐', 40, 178);
+    c.font = '26px sans-serif'; c.fillText(pp.icon, 40, 130);
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

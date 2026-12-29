@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔬</text></svg>">
+<title>Dot Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">🔬 <b>Dot Lab</b></div>
+  <label class="ctl" title="Mode">🎲
+    <select id="modeSel">
+      <option value="random">🎲 Random</option>
+      <option value="ctf">🚩 CTF</option>
+      <option value="ad">⚔️🛡️ Attack/Defend</option>
+      <option value="koth">👑 Center</option>
+      <option value="bridges">🌉 Bridges</option>
+    </select>
+  </label>
+  <label class="ctl" title="Squads per side">👥 <input id="squadSlider" type="range" min="1" max="9" value="3"><span id="squadN">3</span></label>
+  <button id="btnNew" title="New random battle">🎲 New</button>
+  <button id="btnRerun" title="Rerun same seed">🔁 Rerun</button>
+  <button id="btnBrains" title="Reroll brains">🧠🔀</button>
+  <span class="seedbox" title="Seed">🌱 <input id="seedInput" size="11"></span>
+  <span class="spacer"></span>
+  <a class="btnlink" href="brains.html" title="Brain examples">🧠 Brains</a>
+</header>
+
+<main id="stage">
+  <canvas id="map"></canvas>
+
+  <div id="hud">
+    <span id="hudMode" class="chip"></span>
+    <span id="hudRound" class="chip"></span>
+    <span class="chip">⏱️ <span id="hudTime">0:00</span></span>
+    <span class="chip blue">🔵 <span id="scoreB">0</span></span>
+    <span class="chip red">🔴 <span id="scoreR">0</span></span>
+  </div>
+
+  <div id="controls">
+    <button id="btnPause" title="Pause / play">⏸️</button>
+    <button id="btnStep" title="Step 1 second">⏭️</button>
+    <button class="spd" data-s="0.5">0.5x</button>
+    <button class="spd" data-s="1">1x</button>
+    <button class="spd" data-s="2">2x</button>
+    <button class="spd" data-s="4">4x</button>
+    <button id="btnAuto" class="toggle on" title="Auto-pause on think moment">🧠⏸️</button>
+    <button id="btnCones" class="toggle" title="View cones">👀</button>
+    <button id="btnFit" title="Fit map">🗺️</button>
+  </div>
+
+  <canvas id="minimap" width="180" height="110"></canvas>
+
+  <aside id="side">
+    <div class="sidehead">
+      <span>🧠</span>
+      <button id="btnHide" class="toggle" title="Hide / reveal brains">🙈</button>
+      <button id="btnPanel" title="Collapse panel">»</button>
+    </div>
+    <div id="brainCards"></div>
+    <div id="think" class="think hidden"></div>
+    <div id="legend" class="legend">
+      <span>⚔️ main</span><span>💥 support</span><span>👁️ overwatch</span><span>🪑 reserve</span><span>🛡️ screen</span><span>↪️ flank</span><span>📌 pinned</span><span>👻 seen enemy</span>
+    </div>
+  </aside>
+  <button id="btnPanelOpen" class="hidden" title="Open panel">🧠 «</button>
+</main>
+
+<footer id="timelineWrap">
+  <div class="tlhead">
+    <span>🧾</span>
+    <button id="btnExport" title="Export judgments">💾 Export</button>
+    <span id="judgeCount" class="muted"></span>
+  </div>
+  <div id="timeline"></div>
+</footer>
+
+<div id="scorecard" class="modal hidden"></div>
+
+<script src="js/rng.js"></script>
+<script src="js/map.js"></script>
+<script src="js/brain.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/render.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
