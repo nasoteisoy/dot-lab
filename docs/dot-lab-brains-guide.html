@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Dot Lab — How Each Brain Works</title>
+<title>Dot Lab — How Each Brain Works (v2)</title>
 <style>
   @page {
     size: 8.5in 11in;
@@ -19,7 +19,7 @@
     background: #e2e8f0;
     font-family: "Inter", "Noto Sans", "Noto Color Emoji", sans-serif;
     color: #0f172a;
-    line-height: 1.42;
+    line-height: 1.4;
   }
   .emoji {
     font-family: "Noto Color Emoji", "Inter", sans-serif;
@@ -47,8 +47,13 @@
   .cover {
     background: linear-gradient(155deg, #0b1220 0%, #0f172a 48%, #162238 100%);
     color: #f8fafc;
-    padding: 0.65in 0.7in 0.55in;
+    padding: 0.6in 0.65in 0.5in;
     justify-content: space-between;
+  }
+  .cover-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
   .cover-top-badge {
     display: inline-flex;
@@ -59,79 +64,101 @@
     color: #93c5fd;
     padding: 6px 14px;
     border-radius: 999px;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11.5px;
+    font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
   }
+  .v2-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #f59e0b;
+    color: #0f172a;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
   .cover-hero {
-    margin-top: 18px;
+    margin-top: 14px;
   }
   .cover-title {
-    font-size: 46px;
+    font-size: 44px;
     font-weight: 800;
     letter-spacing: -0.025em;
     line-height: 1.08;
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     color: #ffffff;
   }
   .cover-title .accent-blue { color: #60a5fa; }
   .cover-title .accent-red { color: #f87171; }
   .cover-sub {
-    font-size: 18px;
+    font-size: 17px;
     color: #cbd5e1;
-    margin: 0 0 22px;
+    margin: 0 0 16px;
     font-weight: 400;
-    max-width: 6.2in;
+    max-width: 6.4in;
   }
   .cover-meta {
     display: flex;
-    gap: 14px;
+    gap: 10px;
     flex-wrap: wrap;
-    margin-bottom: 18px;
+    margin-bottom: 14px;
   }
   .meta-pill {
     background: rgba(30, 41, 59, 0.85);
     border: 1px solid #334155;
     border-radius: 10px;
-    padding: 8px 14px;
-    font-size: 13px;
+    padding: 7px 12px;
+    font-size: 12.2px;
     color: #e2e8f0;
   }
   .meta-pill strong { color: #facc15; }
   .cover-art {
     background: rgba(15, 23, 42, 0.72);
     border: 1px solid #334155;
-    border-radius: 18px;
-    padding: 14px;
+    border-radius: 16px;
+    padding: 12px;
     box-shadow: 0 14px 35px rgba(0, 0, 0, 0.35);
   }
   .cover-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 12px;
-    margin-top: 18px;
+    gap: 10px;
+    margin-top: 14px;
   }
   .cover-card {
     background: rgba(30, 41, 59, 0.75);
     border: 1px solid #334155;
     border-top: 3px solid #3b82f6;
     border-radius: 12px;
-    padding: 12px;
+    padding: 10px;
   }
   .cover-card.red { border-top-color: #ef4444; }
   .cover-card.gold { border-top-color: #facc15; }
   .cover-card.green { border-top-color: #10b981; }
-  .cover-card .cc-icon { font-size: 22px; margin-bottom: 4px; }
-  .cover-card .cc-title { font-size: 13px; font-weight: 700; color: #ffffff; margin-bottom: 3px; }
-  .cover-card .cc-desc { font-size: 11px; color: #94a3b8; line-height: 1.35; }
+  .cover-card .cc-icon { font-size: 20px; margin-bottom: 3px; }
+  .cover-card .cc-title { font-size: 12.5px; font-weight: 700; color: #ffffff; margin-bottom: 3px; }
+  .cover-card .cc-desc { font-size: 10.6px; color: #94a3b8; line-height: 1.32; }
+  .cover-note {
+    margin-top: 12px;
+    background: rgba(245, 158, 11, 0.12);
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 11.5px;
+    color: #fde68a;
+  }
   .cover-footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     border-top: 1px solid #1e293b;
-    padding-top: 12px;
-    font-size: 12px;
+    padding-top: 10px;
+    font-size: 11.5px;
     color: #94a3b8;
   }
   .cover-footer a { color: #60a5fa; text-decoration: none; font-weight: 600; }
@@ -140,7 +167,7 @@
   .page-header {
     background: linear-gradient(90deg, #0f172a 0%, #1e293b 100%);
     color: #ffffff;
-    padding: 18px 0.55in 15px;
+    padding: 16px 0.55in 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -153,14 +180,14 @@
   .ph-left {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 11px;
   }
   .ph-num {
     background: #2563eb;
     color: #ffffff;
     font-weight: 800;
-    font-size: 14px;
-    padding: 5px 11px;
+    font-size: 13.5px;
+    padding: 4px 10px;
     border-radius: 8px;
     letter-spacing: 0.04em;
   }
@@ -168,13 +195,13 @@
   .page-header.gold-accent .ph-num { background: #d97706; }
   .page-header.green-accent .ph-num { background: #059669; }
   .ph-title {
-    font-size: 18.5px;
+    font-size: 18px;
     font-weight: 800;
     margin: 0;
     letter-spacing: -0.015em;
   }
   .ph-tag {
-    font-size: 11px;
+    font-size: 10.8px;
     font-weight: 600;
     color: #cbd5e1;
     background: rgba(255, 255, 255, 0.08);
@@ -187,15 +214,15 @@
   /* Body content area */
   .content {
     flex: 1;
-    padding: 18px 0.55in 14px;
+    padding: 15px 0.55in 12px;
     display: flex;
     flex-direction: column;
-    gap: 13px;
+    gap: 11px;
   }
 
   /* Page Footer */
   .page-footer {
-    padding: 9px 0.55in 12px;
+    padding: 8px 0.55in 11px;
     border-top: 1px solid #e2e8f0;
     display: flex;
     justify-content: space-between;
@@ -213,8 +240,8 @@
     border: 1px solid #bfdbfe;
     border-left: 5px solid #2563eb;
     border-radius: 10px;
-    padding: 10px 14px;
-    font-size: 13px;
+    padding: 9px 13px;
+    font-size: 12.4px;
     color: #1e3a8a;
   }
   .callout.gold {
@@ -243,12 +270,12 @@
   }
 
   .section-label {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.07em;
     color: #475569;
-    margin: 0 0 6px;
+    margin: 0 0 5px;
     display: flex;
     align-items: center;
     gap: 6px;
@@ -257,24 +284,29 @@
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 14px;
+    gap: 12px;
   }
   .three-col {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 11px;
+    gap: 10px;
   }
   .four-col {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
+    gap: 9px;
+  }
+  .five-col {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
   }
 
   .card {
     background: #f8fafc;
     border: 1px solid #e2e8f0;
     border-radius: 12px;
-    padding: 12px 14px;
+    padding: 11px 13px;
   }
   .card.blue-top { border-top: 4px solid #2563eb; }
   .card.red-top { border-top: 4px solid #ef4444; }
@@ -283,13 +315,13 @@
   .card.navy-top { border-top: 4px solid #0f172a; }
 
   .card-title {
-    font-size: 14px;
+    font-size: 13.5px;
     font-weight: 800;
     color: #0f172a;
-    margin: 0 0 8px;
+    margin: 0 0 6px;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
   }
 
   ul.icon-list {
@@ -298,21 +330,21 @@
     padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 5px;
   }
   ul.icon-list li {
     display: flex;
     align-items: flex-start;
-    gap: 8px;
-    font-size: 12.2px;
+    gap: 7px;
+    font-size: 11.8px;
     color: #1e293b;
-    line-height: 1.38;
+    line-height: 1.35;
   }
   ul.icon-list li .li-ico {
     flex-shrink: 0;
-    width: 20px;
+    width: 19px;
     text-align: center;
-    font-size: 14px;
+    font-size: 13.5px;
     line-height: 1.25;
   }
   ul.icon-list li strong { color: #0f172a; }
@@ -320,8 +352,8 @@
   .diagram-box {
     background: #f8fafc;
     border: 1px solid #cbd5e1;
-    border-radius: 14px;
-    padding: 10px 12px;
+    border-radius: 13px;
+    padding: 9px 11px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -331,9 +363,9 @@
     border-color: #334155;
   }
   .diagram-caption {
-    font-size: 11px;
+    font-size: 10.6px;
     color: #64748b;
-    margin-top: 6px;
+    margin-top: 5px;
     text-align: center;
   }
 
@@ -342,7 +374,7 @@
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
-    font-size: 12px;
+    font-size: 11.4px;
     border: 1px solid #cbd5e1;
     border-radius: 10px;
     overflow: hidden;
@@ -352,15 +384,15 @@
     color: #f8fafc;
     font-weight: 700;
     text-align: left;
-    padding: 8px 10px;
-    font-size: 11.5px;
-    letter-spacing: 0.02em;
+    padding: 7px 8px;
+    font-size: 10.8px;
+    letter-spacing: 0.015em;
   }
   table.clean-table th.center, table.clean-table td.center {
     text-align: center;
   }
   table.clean-table td {
-    padding: 7.5px 10px;
+    padding: 6.5px 8px;
     border-top: 1px solid #e2e8f0;
     color: #1e293b;
     vertical-align: middle;
@@ -376,12 +408,16 @@
   table.clean-table tr.winner td:first-child {
     border-left: 4px solid #10b981;
   }
+  table.clean-table tr.weak td {
+    background: #fef2f2 !important;
+    color: #991b1b;
+  }
 
   .badge {
     display: inline-block;
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     white-space: nowrap;
   }
@@ -391,39 +427,20 @@
   .badge.gold { background: #fef3c7; color: #b45309; }
   .badge.slate { background: #e2e8f0; color: #334155; }
 
-  /* Role mini-cards */
-  .role-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-  }
-  .role-card {
-    background: #ffffff;
-    border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 8px 10px;
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-  }
-  .role-card .rc-ico { font-size: 18px; line-height: 1.1; }
-  .role-card .rc-name { font-size: 12.5px; font-weight: 800; color: #0f172a; }
-  .role-card .rc-desc { font-size: 11px; color: #475569; line-height: 1.3; margin-top: 2px; }
-
   /* Factor cards */
   .factor-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
+    gap: 8px;
   }
   .factor-item {
     background: #f8fafc;
     border: 1px solid #cbd5e1;
     border-radius: 10px;
-    padding: 9px 11px;
+    padding: 8px 10px;
     display: flex;
     align-items: flex-start;
-    gap: 10px;
+    gap: 9px;
   }
   .factor-item.span-2 {
     grid-column: span 2;
@@ -431,48 +448,48 @@
     border-color: #fcd34d;
   }
   .factor-num {
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
     background: #0f172a;
     color: #ffffff;
     font-weight: 800;
-    font-size: 12px;
+    font-size: 11.5px;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
   .factor-item.span-2 .factor-num { background: #d97706; }
-  .factor-title { font-size: 12.5px; font-weight: 800; color: #0f172a; }
-  .factor-desc { font-size: 11.2px; color: #475569; margin-top: 2px; line-height: 1.32; }
+  .factor-title { font-size: 12px; font-weight: 800; color: #0f172a; }
+  .factor-desc { font-size: 10.8px; color: #475569; margin-top: 2px; line-height: 1.3; }
 
   /* Report icon badges */
   .report-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 6px;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 5px;
   }
   .report-pill {
     background: #ffffff;
     border: 1px solid #cbd5e1;
-    border-radius: 10px;
-    padding: 7px 4px;
+    border-radius: 9px;
+    padding: 6px 3px;
     text-align: center;
   }
-  .report-pill .rp-ico { font-size: 19px; display: block; margin-bottom: 3px; }
-  .report-pill .rp-lbl { font-size: 10.2px; font-weight: 700; color: #1e293b; line-height: 1.2; }
+  .report-pill.order { background: #eff6ff; border-color: #93c5fd; }
+  .report-pill .rp-ico { font-size: 17px; display: block; margin-bottom: 2px; }
+  .report-pill .rp-lbl { font-size: 9.5px; font-weight: 700; color: #1e293b; line-height: 1.15; }
 
   /* Timeline */
   .timeline {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    position: relative;
+    gap: 8px;
   }
   .tl-row {
     display: grid;
-    grid-template-columns: 58px 28px 1fr;
+    grid-template-columns: 56px 26px 1fr;
     gap: 8px;
     align-items: center;
   }
@@ -480,9 +497,9 @@
     background: #0f172a;
     color: #f8fafc;
     font-family: "Roboto Mono", monospace;
-    font-size: 11px;
+    font-size: 10.8px;
     font-weight: 700;
-    padding: 4px 6px;
+    padding: 4px 5px;
     border-radius: 6px;
     text-align: center;
   }
@@ -509,10 +526,10 @@
     border: 1px solid #e2e8f0;
     border-left: 3px solid #3b82f6;
     border-radius: 8px;
-    padding: 9px 12px;
-    font-size: 12.1px;
+    padding: 7px 10px;
+    font-size: 11.4px;
     color: #1e293b;
-    line-height: 1.35;
+    line-height: 1.32;
   }
   .tl-card.red { border-left-color: #ef4444; background: #fef2f2; }
   .tl-card.gold { border-left-color: #f59e0b; background: #fffbeb; }
@@ -530,1530 +547,1626 @@
     border: 1px solid #334155;
     border-top: 3px solid #facc15;
     border-radius: 10px;
-    padding: 10px 8px;
+    padding: 9px 7px;
     text-align: center;
   }
-  .think-card .tc-ico { font-size: 23px; margin-bottom: 5px; }
-  .think-card .tc-title { font-size: 11.5px; font-weight: 800; color: #fde68a; margin-bottom: 4px; }
-  .think-card .tc-desc { font-size: 10.2px; color: #cbd5e1; line-height: 1.3; }
+  .think-card .tc-ico { font-size: 22px; margin-bottom: 4px; }
+  .think-card .tc-title { font-size: 11.2px; font-weight: 800; color: #fde68a; margin-bottom: 3px; }
+  .think-card .tc-desc { font-size: 10px; color: #cbd5e1; line-height: 1.28; }
 
-  /* Build ladder */
-  .ladder-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 10px;
-  }
+  /* Build ladder (5 steps) */
   .ladder-step {
     background: #f8fafc;
     border: 1px solid #cbd5e1;
-    border-radius: 12px;
-    padding: 11px 10px;
-    position: relative;
+    border-radius: 11px;
+    padding: 9px 8px;
     display: flex;
     flex-direction: column;
-    gap: 5px;
+    gap: 4px;
   }
   .ladder-step .ls-num {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 800;
-    color: #2563eb;
     text-transform: uppercase;
     letter-spacing: 0.05em;
   }
-  .ladder-step .ls-ico { font-size: 22px; }
-  .ladder-step .ls-title { font-size: 13px; font-weight: 800; color: #0f172a; line-height: 1.25; }
-  .ladder-step .ls-desc { font-size: 11px; color: #475569; line-height: 1.32; }
+  .ladder-step .ls-ico { font-size: 19px; }
+  .ladder-step .ls-title { font-size: 11.5px; font-weight: 800; color: #0f172a; line-height: 1.22; }
+  .ladder-step .ls-desc { font-size: 10px; color: #475569; line-height: 1.28; }
 </style>
 </head>
 <body>
 
-<!-- ==================== PAGE 1: COVER ==================== -->
+<!-- ==================== PAGE 1: COVER (v2) ==================== -->
 <section class="page cover">
   <div>
-    <div class="cover-top-badge">
-      <span class="emoji">🎯</span> Visual Design Guide • AI-vs-AI Tactics Sandbox
+    <div class="cover-top-row">
+      <div class="cover-top-badge">
+        <span class="emoji">🎯</span> Visual Design Guide • AI-vs-AI Tactics Sandbox
+      </div>
+      <div class="v2-pill">v2 • Scalable Edition</div>
     </div>
+
     <div class="cover-hero">
       <h1 class="cover-title">
         Dot Lab —<br>
         <span class="accent-blue">How Each Brain</span> <span class="accent-red">Works</span>
       </h1>
       <p class="cover-sub">
-        A clear, picture-first blueprint of how captains, platoon officers, and squads read the battlefield, weigh choices, and fight smart — without expensive AI.
+        <strong>One universal Commander brain</strong> stacked at every level — Battalion → Company → Platoon — generating task splits, passing <strong>Task + Purpose</strong> down, and rolling summarized reports up.
       </p>
       <div class="cover-meta">
         <div class="meta-pill">👤 Designed for <strong>Chumi</strong></div>
-        <div class="meta-pill">🧠 <strong>3 Command Levels</strong> • Utility AI + FSM</div>
-        <div class="meta-pill">🗺️ <strong>3600 × 2200</strong> Procedural Countryside</div>
+        <div class="meta-pill">🧠 <strong>1 Commander Brain</strong> × Any Command Depth</div>
+        <div class="meta-pill">🔀 <strong>Generated Splits</strong> — No Hand-Made Option Menu</div>
       </div>
     </div>
 
-    <!-- Cover Tactical SVG Illustration -->
+    <!-- Cover Scalable Stack SVG -->
     <div class="cover-art">
-      <svg viewBox="0 0 680 265" width="100%" height="250" xmlns="http://www.w3.org/2000/svg">
+      <svg viewBox="0 0 680 236" width="100%" height="224" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+          <pattern id="cgrid" width="34" height="34" patternUnits="userSpaceOnUse">
             <path d="M 34 0 L 0 0 0 34" fill="none" stroke="#1e293b" stroke-width="1"/>
           </pattern>
-          <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <marker id="cArrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
           </marker>
-          <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <marker id="cArrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#facc15"/>
           </marker>
-          <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#f87171"/>
-          </marker>
         </defs>
-        <rect width="680" height="265" rx="12" fill="#0b1220"/>
-        <rect width="680" height="265" rx="12" fill="url(#grid)"/>
+        <rect width="680" height="236" rx="10" fill="#0b1220"/>
+        <rect width="680" height="236" rx="10" fill="url(#cgrid)"/>
 
-        <!-- Woods -->
-        <ellipse cx="242" cy="76" rx="66" ry="34" fill="#064e3b" opacity="0.7" stroke="#10b981" stroke-width="1.2" stroke-dasharray="4 3"/>
-        <text x="242" y="80" fill="#6ee7b7" font-size="10.5" font-weight="700" text-anchor="middle">WOODS (~45% cover)</text>
+        <!-- Left side: Recursive Commander Stack -->
+        <rect x="20" y="16" width="210" height="44" rx="9" fill="#1e293b" stroke="#facc15" stroke-width="2"/>
+        <text x="34" y="35" fill="#fde68a" font-size="11.5" font-weight="800">🏛️ Battalion Commander</text>
+        <text x="34" y="51" fill="#cbd5e1" font-size="9.5">Same Brain • 3 Companies → 3 Bridges</text>
 
-        <!-- Hill -->
-        <ellipse cx="520" cy="195" rx="74" ry="36" fill="none" stroke="#94a3b8" stroke-width="1.2" opacity="0.5"/>
-        <ellipse cx="520" cy="195" rx="48" ry="22" fill="none" stroke="#cbd5e1" stroke-width="1.2" opacity="0.6"/>
-        <text x="520" y="199" fill="#cbd5e1" font-size="10.5" font-weight="600" text-anchor="middle">HILL (+15% sight)</text>
+        <line x1="125" y1="62" x2="125" y2="76" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#cArrB)"/>
+
+        <rect x="20" y="80" width="210" height="44" rx="9" fill="#1e293b" stroke="#60a5fa" stroke-width="2"/>
+        <text x="34" y="99" fill="#93c5fd" font-size="11.5" font-weight="800">🎖️ Company Commander</text>
+        <text x="34" y="115" fill="#cbd5e1" font-size="9.5">Same Brain • 3 Platoons → Sector</text>
+
+        <line x1="125" y1="126" x2="125" y2="140" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#cArrB)"/>
+
+        <rect x="20" y="144" width="210" height="44" rx="9" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2"/>
+        <text x="34" y="163" fill="#ffffff" font-size="11.5" font-weight="800">⭐ Platoon Commander</text>
+        <text x="34" y="179" fill="#dbeafe" font-size="9.5">Same Brain • 3 Squads → 2 Bridges</text>
+
+        <line x1="125" y1="190" x2="125" y2="202" stroke="#60a5fa" stroke-width="2.5" marker-end="url(#cArrB)"/>
+        <rect x="20" y="205" width="210" height="22" rx="6" fill="#065f46" stroke="#34d399"/>
+        <text x="125" y="220" fill="#d1fae5" font-size="10" font-weight="800" text-anchor="middle">🔰 Squads (FSM) — Move &amp; Shoot</text>
+
+        <!-- Right side: 3-Bridge River Line Graph -->
+        <rect x="256" y="16" width="404" height="206" rx="10" fill="#0f172a" stroke="#334155"/>
+        <text x="272" y="36" fill="#f8fafc" font-size="11" font-weight="800">MULTI-BRIDGE RIVER LINE • AUTO KEY-TERRAIN GRAPH</text>
 
         <!-- River -->
-        <path d="M 355 0 C 330 70, 385 130, 340 200 C 320 230, 335 250, 345 265" fill="none" stroke="#1d4ed8" stroke-width="34" opacity="0.55"/>
-        <path d="M 355 0 C 330 70, 385 130, 340 200 C 320 230, 335 250, 345 265" fill="none" stroke="#38bdf8" stroke-width="18" opacity="0.35"/>
+        <path d="M 480 44 C 464 95, 502 145, 474 220" fill="none" stroke="#1d4ed8" stroke-width="26" opacity="0.65"/>
+        <!-- Bridges -->
+        <rect x="458" y="58" width="46" height="18" rx="4" fill="#b45309" stroke="#facc15" stroke-width="1.5"/>
+        <text x="481" y="70" fill="#fef3c7" font-size="8.5" font-weight="800" text-anchor="middle">N. BR ★</text>
 
-        <!-- Road & Bridge -->
-        <path d="M 0 135 Q 170 130, 355 128 Q 520 126, 680 132" fill="none" stroke="#64748b" stroke-width="12" opacity="0.55"/>
-        <rect x="326" y="114" width="60" height="28" rx="5" fill="#78350f" stroke="#fbbf24" stroke-width="2"/>
-        <text x="356" y="132" fill="#fef3c7" font-size="10.5" font-weight="800" text-anchor="middle">BRIDGE</text>
+        <rect x="466" y="118" width="46" height="18" rx="4" fill="#92400e" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="489" y="130" fill="#f8fafc" font-size="8.5" font-weight="800" text-anchor="middle">C. BR</text>
 
-        <!-- Blue Squads (Fix & Flank) -->
-        <!-- Squad A Suppress -->
-        <circle cx="215" cy="158" r="7" fill="#3b82f6" stroke="#eff6ff" stroke-width="1.5"/>
-        <circle cx="200" cy="168" r="7" fill="#3b82f6" stroke="#eff6ff" stroke-width="1.5"/>
-        <circle cx="222" cy="175" r="7" fill="#3b82f6" stroke="#eff6ff" stroke-width="1.5"/>
-        <text x="208" y="198" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle">Squad A • Suppress</text>
-        <line x1="235" y1="160" x2="395" y2="132" stroke="#facc15" stroke-width="2" stroke-dasharray="6 4" marker-end="url(#arrGold)"/>
+        <rect x="456" y="178" width="46" height="18" rx="4" fill="#92400e" stroke="#94a3b8" stroke-width="1.2"/>
+        <text x="479" y="190" fill="#f8fafc" font-size="8.5" font-weight="800" text-anchor="middle">S. BR</text>
 
-        <!-- Squad B Flank -->
-        <circle cx="212" cy="62" r="7" fill="#3b82f6" stroke="#eff6ff" stroke-width="1.5"/>
-        <circle cx="229" cy="50" r="7" fill="#3b82f6" stroke="#eff6ff" stroke-width="1.5"/>
-        <circle cx="198" cy="50" r="7" fill="#3b82f6" stroke="#eff6ff" stroke-width="1.5"/>
-        <path d="M 244 50 Q 325 22, 404 86" fill="none" stroke="#60a5fa" stroke-width="3" marker-end="url(#arrBlue)"/>
-        <text x="332" y="32" fill="#93c5fd" font-size="11" font-weight="700" text-anchor="middle">Squad B • Flank via Woods</text>
+        <!-- Key-terrain graph links -->
+        <line x1="364" y1="126" x2="454" y2="68" stroke="#facc15" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <line x1="364" y1="126" x2="462" y2="127" stroke="#facc15" stroke-width="1.8" stroke-dasharray="4 3"/>
+        <line x1="364" y1="126" x2="452" y2="186" stroke="#facc15" stroke-width="1.8" stroke-dasharray="4 3"/>
 
-        <!-- Squad C Reserve -->
-        <circle cx="88" cy="182" r="7" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
-        <circle cx="72" cy="192" r="7" fill="#2563eb" stroke="#93c5fd" stroke-width="1.5"/>
-        <text x="80" y="214" fill="#93c5fd" font-size="10.5" font-weight="700" text-anchor="middle">Squad C • Reserve</text>
+        <!-- Blue units -->
+        <circle cx="356" cy="126" r="14" fill="#1e3a8a" stroke="#facc15" stroke-width="2"/>
+        <text x="356" y="130" fill="#fde68a" font-size="9" font-weight="800" text-anchor="middle">RES</text>
+        <text x="314" y="152" fill="#93c5fd" font-size="9" font-weight="700">Central Reserve</text>
 
-        <!-- Red Defenders -->
-        <circle cx="428" cy="120" r="7.5" fill="#ef4444" stroke="#fef2f2" stroke-width="1.5"/>
-        <circle cx="445" cy="134" r="7.5" fill="#ef4444" stroke="#fef2f2" stroke-width="1.5"/>
-        <circle cx="422" cy="142" r="7.5" fill="#ef4444" stroke="#fef2f2" stroke-width="1.5"/>
-        <text x="455" y="106" fill="#fca5a5" font-size="11" font-weight="700" text-anchor="middle">Red Squad (Defending)</text>
+        <circle cx="420" cy="68" r="8" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="404" cy="78" r="8" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="424" cy="186" r="8" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
 
-        <!-- Red Counterattack Arrow -->
-        <path d="M 595 90 Q 545 100, 488 118" fill="none" stroke="#f87171" stroke-width="2.5" stroke-dasharray="5 4" marker-end="url(#arrRed)"/>
-        <circle cx="615" cy="85" r="7" fill="#ef4444" stroke="#fef2f2" stroke-width="1.5"/>
-        <circle cx="630" cy="96" r="7" fill="#ef4444" stroke="#fef2f2" stroke-width="1.5"/>
-        <text x="605" y="68" fill="#fca5a5" font-size="10.5" font-weight="700" text-anchor="middle">Red Reinforcements</text>
-
-        <!-- Score badge overlay -->
-        <rect x="18" y="14" width="168" height="44" rx="8" fill="#111827" stroke="#facc15" stroke-width="1.5"/>
-        <text x="30" y="32" fill="#facc15" font-size="10.5" font-weight="800">PLATOON SCORE WINNER</text>
-        <text x="30" y="48" fill="#ffffff" font-size="12" font-weight="700">Flank Left: 0.78 ✓</text>
+        <!-- Red attackers -->
+        <circle cx="566" cy="68" r="8" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="584" cy="78" r="8" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+        <circle cx="568" cy="184" r="8" fill="#ef4444" stroke="#fff" stroke-width="1.5"/>
+        <line x1="556" y1="70" x2="514" y2="68" stroke="#f87171" stroke-width="2" stroke-dasharray="4 3"/>
+        <line x1="558" y1="184" x2="512" y2="186" stroke="#f87171" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="588" y="128" fill="#fca5a5" font-size="9.5" font-weight="700" text-anchor="middle">Red Threat</text>
+        <text x="588" y="142" fill="#94a3b8" font-size="8.5" text-anchor="middle">(from reports)</text>
       </svg>
     </div>
 
     <div class="cover-grid">
-      <div class="cover-card">
-        <div class="cc-icon emoji">🏛️</div>
-        <div class="cc-title">Chain of Command</div>
-        <div class="cc-desc">Captain → Officer → Squads → Dots. Each level picks WHAT, never HOW.</div>
-      </div>
       <div class="cover-card gold">
-        <div class="cc-icon emoji">⭐</div>
-        <div class="cc-title">Utility Scoring</div>
-        <div class="cc-desc">7 factors, 6 steps, worked example, and emergent tactics.</div>
+        <div class="cc-icon emoji">🧱</div>
+        <div class="cc-title">One Brain, Any Level</div>
+        <div class="cc-desc">Battalion, Company, and Platoon all run the exact same Commander brain.</div>
+      </div>
+      <div class="cover-card">
+        <div class="cc-icon emoji">🔀</div>
+        <div class="cc-title">Generated Splits</div>
+        <div class="cc-desc">Handles 1, 2, or 5 tasks automatically — no fixed option menu.</div>
       </div>
       <div class="cover-card green">
-        <div class="cc-icon emoji">🔰</div>
-        <div class="cc-title">Squad FSM &amp; Radio</div>
-        <div class="cc-desc">5 combat states, orders down, delayed reports up.</div>
+        <div class="cc-icon emoji">🧭</div>
+        <div class="cc-title">Task + Purpose</div>
+        <div class="cc-desc">Subordinates know WHY, so they adapt when a bridge falls.</div>
       </div>
       <div class="cover-card red">
         <div class="cc-icon emoji">⚡</div>
-        <div class="cc-title">Fast &amp; Readable</div>
-        <div class="cc-desc">&lt;1 ms math + free visual cues that look like thinking.</div>
+        <div class="cc-title">Fast &amp; Scalable</div>
+        <div class="cc-desc">2–4 units × a few tasks = tiny math (&lt;1 ms) at every level.</div>
       </div>
+    </div>
+
+    <div class="cover-note">
+      <strong>📌 Honest Status Note:</strong> The live Dot Lab game currently still runs the earlier platoon-only brain. This <strong>v2 guide</strong> is the new scalable blueprint we are building toward.
     </div>
   </div>
 
   <div class="cover-footer">
-    <span><strong>Dot Lab</strong> • Military Tactics Sandbox Design Guide</span>
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
     <span>Live Sandbox: <a href="https://nasoteisoy.github.io/dot-lab/">nasoteisoy.github.io/dot-lab</a></span>
   </div>
 </section>
 
-<!-- ==================== PAGE 2: CHAIN OF COMMAND ==================== -->
+<!-- ==================== PAGE 2: BIG PICTURE — ONE COMMANDER BRAIN ==================== -->
 <section class="page">
   <div class="page-header">
     <div class="ph-left">
       <span class="ph-num">01</span>
-      <h2 class="ph-title">Big Picture — Chain of Command</h2>
+      <h2 class="ph-title">Big Picture — One Commander Brain at Every Level</h2>
     </div>
-    <span class="ph-tag">Architecture Overview</span>
+    <span class="ph-tag">Scalable Hierarchy</span>
   </div>
 
   <div class="content">
     <div class="callout dark">
-      <strong>💡 The Golden Rule:</strong> Each level decides <strong>WHAT</strong> the level below does — <strong>never HOW</strong>. Every level reads the same battlefield at a different zoom.
+      <strong>💡 The Scalable Idea:</strong> Don't build a different AI for every rank. Build <strong>one universal Commander brain</strong> and stack it as high as you want (Battalion → Company → Platoon). Only <strong>Squads</strong> actually move and shoot.
     </div>
 
-    <!-- Chain of Command Diagram -->
-    <div class="diagram-box" style="padding: 14px 16px;">
-      <svg viewBox="0 0 680 390" width="100%" height="378" xmlns="http://www.w3.org/2000/svg">
+    <!-- Hierarchy SVG -->
+    <div class="diagram-box" style="padding: 10px 14px;">
+      <svg viewBox="0 0 680 398" width="100%" height="384" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <marker id="downBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <marker id="p2B" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
           </marker>
-          <marker id="upRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+          <marker id="p2R" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
           </marker>
         </defs>
 
-        <!-- Left & Right Flow Labels -->
-        <rect x="14" y="92" width="112" height="200" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
-        <text x="70" y="132" fill="#1d4ed8" font-size="12" font-weight="800" text-anchor="middle">ORDERS DOWN</text>
-        <text x="70" y="152" fill="#1e40af" font-size="11" text-anchor="middle">High-level goals</text>
-        <text x="70" y="168" fill="#1e40af" font-size="11" text-anchor="middle">&amp; boundaries</text>
-        <line x1="70" y1="186" x2="70" y2="262" stroke="#2563eb" stroke-width="4" marker-end="url(#downBlue)"/>
+        <!-- Left / Right flow rails -->
+        <rect x="12" y="56" width="116" height="270" rx="10" fill="#eff6ff" stroke="#bfdbfe"/>
+        <text x="70" y="96" fill="#1d4ed8" font-size="11.5" font-weight="800" text-anchor="middle">ORDERS DOWN</text>
+        <text x="70" y="116" fill="#1e40af" font-size="10.5" text-anchor="middle">Task list +</text>
+        <text x="70" y="131" fill="#1e40af" font-size="10.5" text-anchor="middle">Priority +</text>
+        <text x="70" y="146" fill="#1e40af" font-size="10.5" font-weight="700" text-anchor="middle">PURPOSE (Why)</text>
+        <line x1="70" y1="166" x2="70" y2="296" stroke="#2563eb" stroke-width="4" marker-end="url(#p2B)"/>
 
-        <rect x="554" y="92" width="112" height="200" rx="10" fill="#fef2f2" stroke="#fecaca"/>
-        <text x="610" y="132" fill="#b91c1c" font-size="12" font-weight="800" text-anchor="middle">REPORTS UP</text>
-        <text x="610" y="152" fill="#991b1b" font-size="11" text-anchor="middle">Contacts, losses,</text>
-        <text x="610" y="168" fill="#991b1b" font-size="11" text-anchor="middle">pinned, done</text>
-        <line x1="610" y1="262" x2="610" y2="186" stroke="#dc2626" stroke-width="4" marker-end="url(#upRed)"/>
+        <rect x="552" y="56" width="116" height="270" rx="10" fill="#fef2f2" stroke="#fecaca"/>
+        <text x="610" y="96" fill="#b91c1c" font-size="11.5" font-weight="800" text-anchor="middle">REPORTS UP</text>
+        <text x="610" y="116" fill="#991b1b" font-size="10.5" text-anchor="middle">Summarized</text>
+        <text x="610" y="131" fill="#991b1b" font-size="10.5" text-anchor="middle">1 rollup per</text>
+        <text x="610" y="146" fill="#991b1b" font-size="10.5" font-weight="700" text-anchor="middle">level (delayed)</text>
+        <line x1="610" y1="296" x2="610" y2="166" stroke="#dc2626" stroke-width="4" marker-end="url(#p2R)"/>
 
-        <!-- Level 1: Captain -->
-        <rect x="155" y="10" width="370" height="72" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
-        <text x="176" y="38" fill="#ffffff" font-size="16" font-weight="800">🎖️ Captain (Off-Map)</text>
-        <rect x="405" y="19" width="108" height="22" rx="11" fill="#f59e0b"/>
-        <text x="459" y="34" fill="#0f172a" font-size="10.5" font-weight="800" text-anchor="middle">NEXT PLANNED</text>
-        <text x="176" y="61" fill="#cbd5e1" font-size="12">Zoom: <tspan fill="#fde68a" font-weight="700">WHERE</tspan>  •  Big zones, bridges, mission timing</text>
+        <!-- Battalion -->
+        <rect x="150" y="8" width="380" height="62" rx="11" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+        <text x="170" y="33" fill="#ffffff" font-size="14.5" font-weight="800">🏛️ Battalion Commander</text>
+        <rect x="408" y="16" width="108" height="20" rx="10" fill="#f59e0b"/>
+        <text x="462" y="30" fill="#0f172a" font-size="9.5" font-weight="800" text-anchor="middle">COMMANDER BRAIN</text>
+        <text x="170" y="54" fill="#cbd5e1" font-size="11">Zoom: <tspan fill="#fde68a" font-weight="700">WHERE (Whole Map)</tspan> • Splits 2–4 Companies</text>
 
-        <!-- Arrows 1 -> 2 -->
-        <line x1="285" y1="84" x2="285" y2="112" stroke="#2563eb" stroke-width="3" marker-end="url(#downBlue)"/>
-        <text x="275" y="103" fill="#1d4ed8" font-size="10.5" font-weight="700" text-anchor="end">Platoon goal</text>
-        <line x1="395" y1="112" x2="395" y2="84" stroke="#dc2626" stroke-width="3" marker-end="url(#upRed)"/>
-        <text x="405" y="103" fill="#b91c1c" font-size="10.5" font-weight="700" text-anchor="start">Platoon report</text>
+        <line x1="280" y1="72" x2="280" y2="94" stroke="#2563eb" stroke-width="2.8" marker-end="url(#p2B)"/>
+        <line x1="400" y1="94" x2="400" y2="72" stroke="#dc2626" stroke-width="2.8" marker-end="url(#p2R)"/>
 
-        <!-- Level 2: Platoon Officer -->
-        <rect x="155" y="118" width="370" height="74" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2.5"/>
-        <text x="176" y="147" fill="#ffffff" font-size="16" font-weight="800">⭐ Platoon Officer</text>
-        <rect x="424" y="128" width="89" height="22" rx="11" fill="#10b981"/>
-        <text x="468" y="143" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">IN DOT LAB</text>
-        <text x="176" y="171" fill="#dbeafe" font-size="12">Zoom: <tspan fill="#fde68a" font-weight="700">HOW</tspan>  •  Plans, squad roles, formations, reserve</text>
+        <!-- Company -->
+        <rect x="150" y="98" width="380" height="62" rx="11" fill="#1e293b" stroke="#60a5fa" stroke-width="2.5"/>
+        <text x="170" y="123" fill="#ffffff" font-size="14.5" font-weight="800">🎖️ Company Commander</text>
+        <rect x="408" y="106" width="108" height="20" rx="10" fill="#3b82f6"/>
+        <text x="462" y="120" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">COMMANDER BRAIN</text>
+        <text x="170" y="144" fill="#cbd5e1" font-size="11">Zoom: <tspan fill="#93c5fd" font-weight="700">WHERE / SECTOR</tspan> • Splits 2–4 Platoons</text>
 
-        <!-- Arrows 2 -> 3 -->
-        <line x1="285" y1="194" x2="285" y2="222" stroke="#2563eb" stroke-width="3" marker-end="url(#downBlue)"/>
-        <text x="275" y="213" fill="#1d4ed8" font-size="10.5" font-weight="700" text-anchor="end">Squad tasks</text>
-        <line x1="395" y1="222" x2="395" y2="194" stroke="#dc2626" stroke-width="3" marker-end="url(#upRed)"/>
-        <text x="405" y="213" fill="#b91c1c" font-size="10.5" font-weight="700" text-anchor="start">Squad reports</text>
+        <line x1="280" y1="162" x2="280" y2="184" stroke="#2563eb" stroke-width="2.8" marker-end="url(#p2B)"/>
+        <line x1="400" y1="184" x2="400" y2="162" stroke="#dc2626" stroke-width="2.8" marker-end="url(#p2R)"/>
 
-        <!-- Level 3: Squads A, B, C -->
-        <rect x="155" y="228" width="114" height="68" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
-        <text x="212" y="253" fill="#0f172a" font-size="13.5" font-weight="800" text-anchor="middle">🔰 Squad A</text>
-        <text x="212" y="272" fill="#475569" font-size="10.5" text-anchor="middle">RIGHT NOW</text>
-        <text x="212" y="286" fill="#2563eb" font-size="10" font-weight="700" text-anchor="middle">FSM Brain</text>
+        <!-- Platoon -->
+        <rect x="150" y="188" width="380" height="62" rx="11" fill="#1e3a8a" stroke="#93c5fd" stroke-width="2.5"/>
+        <text x="170" y="213" fill="#ffffff" font-size="14.5" font-weight="800">⭐ Platoon Commander</text>
+        <rect x="408" y="196" width="108" height="20" rx="10" fill="#60a5fa"/>
+        <text x="462" y="210" fill="#0f172a" font-size="9.5" font-weight="800" text-anchor="middle">COMMANDER BRAIN</text>
+        <text x="170" y="234" fill="#dbeafe" font-size="11">Zoom: <tspan fill="#fde68a" font-weight="700">HOW (Local Ground)</tspan> • Splits 2–4 Squads</text>
 
-        <rect x="283" y="228" width="114" height="68" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
-        <text x="340" y="253" fill="#0f172a" font-size="13.5" font-weight="800" text-anchor="middle">🔰 Squad B</text>
-        <text x="340" y="272" fill="#475569" font-size="10.5" text-anchor="middle">RIGHT NOW</text>
-        <text x="340" y="286" fill="#2563eb" font-size="10" font-weight="700" text-anchor="middle">FSM Brain</text>
+        <line x1="280" y1="252" x2="280" y2="274" stroke="#2563eb" stroke-width="2.8" marker-end="url(#p2B)"/>
+        <line x1="400" y1="274" x2="400" y2="252" stroke="#dc2626" stroke-width="2.8" marker-end="url(#p2R)"/>
 
-        <rect x="411" y="228" width="114" height="68" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
-        <text x="468" y="253" fill="#0f172a" font-size="13.5" font-weight="800" text-anchor="middle">🔰 Squad C</text>
-        <text x="468" y="272" fill="#475569" font-size="10.5" text-anchor="middle">RIGHT NOW</text>
-        <text x="468" y="286" fill="#2563eb" font-size="10" font-weight="700" text-anchor="middle">FSM Brain</text>
+        <!-- Squads -->
+        <rect x="150" y="278" width="118" height="54" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+        <text x="209" y="301" fill="#064e3b" font-size="12.5" font-weight="800" text-anchor="middle">🔰 Squad A</text>
+        <text x="209" y="320" fill="#047857" font-size="9.8" font-weight="700" text-anchor="middle">FSM • RIGHT NOW</text>
 
-        <!-- Arrows 3 -> 4 -->
-        <line x1="212" y1="298" x2="212" y2="322" stroke="#64748b" stroke-width="2" marker-end="url(#downBlue)"/>
-        <line x1="340" y1="298" x2="340" y2="322" stroke="#64748b" stroke-width="2" marker-end="url(#downBlue)"/>
-        <line x1="468" y1="298" x2="468" y2="322" stroke="#64748b" stroke-width="2" marker-end="url(#downBlue)"/>
+        <rect x="281" y="278" width="118" height="54" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+        <text x="340" y="301" fill="#064e3b" font-size="12.5" font-weight="800" text-anchor="middle">🔰 Squad B</text>
+        <text x="340" y="320" fill="#047857" font-size="9.8" font-weight="700" text-anchor="middle">FSM • RIGHT NOW</text>
 
-        <!-- Level 4: Dots -->
-        <rect x="155" y="328" width="370" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
-        <circle cx="195" cy="354" r="6" fill="#2563eb"/><circle cx="212" cy="354" r="6" fill="#2563eb"/><circle cx="229" cy="354" r="6" fill="#2563eb"/>
-        <text x="340" y="358" fill="#0f172a" font-size="13" font-weight="800" text-anchor="middle">Dots (Individual Soldiers)</text>
-        <circle cx="451" cy="354" r="6" fill="#ef4444"/><circle cx="468" cy="354" r="6" fill="#ef4444"/><circle cx="485" cy="354" r="6" fill="#ef4444"/>
+        <rect x="412" y="278" width="118" height="54" rx="9" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+        <text x="471" y="301" fill="#064e3b" font-size="12.5" font-weight="800" text-anchor="middle">🔰 Squad C</text>
+        <text x="471" y="320" fill="#047857" font-size="9.8" font-weight="700" text-anchor="middle">FSM • RIGHT NOW</text>
+
+        <!-- Dots -->
+        <rect x="150" y="346" width="380" height="42" rx="9" fill="#f1f5f9" stroke="#94a3b8"/>
+        <circle cx="168" cy="367" r="5" fill="#2563eb"/><circle cx="182" cy="367" r="5" fill="#2563eb"/><circle cx="196" cy="367" r="5" fill="#2563eb"/>
+        <text x="340" y="371" fill="#0f172a" font-size="11" font-weight="800" text-anchor="middle">Dots (Soldiers) — Move &amp; Shoot</text>
+        <circle cx="484" cy="367" r="5" fill="#ef4444"/><circle cx="498" cy="367" r="5" fill="#ef4444"/><circle cx="512" cy="367" r="5" fill="#ef4444"/>
       </svg>
     </div>
 
-    <!-- Zoom Comparison Table -->
+    <!-- Why It Scales Strip -->
     <div>
-      <div class="section-label"><span class="emoji">🔭</span> Same Map, Three Different Zoom Levels</div>
-      <table class="clean-table">
-        <thead>
-          <tr>
-            <th style="width: 22%;">Command Level</th>
-            <th style="width: 15%;" class="center">Map Zoom</th>
-            <th style="width: 31%;">What It Decides</th>
-            <th style="width: 16%;" class="center">Brain Type</th>
-            <th style="width: 16%;" class="center">Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong><span class="emoji">🎖️</span> Captain</strong></td>
-            <td class="center"><span class="badge gold">WHERE</span></td>
-            <td>Which bridge or zone to take, boundaries, mission timing</td>
-            <td class="center">Utility AI</td>
-            <td class="center"><span class="badge gold">Next Layer</span></td>
-          </tr>
-          <tr>
-            <td><strong><span class="emoji">⭐</span> Platoon Officer</strong></td>
-            <td class="center"><span class="badge blue">HOW</span></td>
-            <td>Tactical plan, squad roles, formations, reserve timing</td>
-            <td class="center">Utility AI</td>
-            <td class="center"><span class="badge green">Built Now</span></td>
-          </tr>
-          <tr>
-            <td><strong><span class="emoji">🔰</span> Squad (A, B, C)</strong></td>
-            <td class="center"><span class="badge slate">RIGHT NOW</span></td>
-            <td>Move, take cover, shoot, suppress, charge, or fall back</td>
-            <td class="center">FSM</td>
-            <td class="center"><span class="badge green">Built Now</span></td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="section-label"><span class="emoji">📈</span> Why This Design Scales Effortlessly</div>
+      <div class="three-col">
+        <div class="card gold-top">
+          <div class="card-title"><span class="emoji">➕</span> Add a Higher Level</div>
+          <div style="font-size:11.3px; color:#334155;">Want a Battalion or Brigade? Just stack another copy of the <strong>same Commander brain</strong> on top. Zero new AI code.</div>
+        </div>
+        <div class="card blue-top">
+          <div class="card-title"><span class="emoji">📋</span> Add More Objectives</div>
+          <div style="font-size:11.3px; color:#334155;">Hold 2 bridges? 3 bridges + a hill? Just hand the Commander a <strong>longer task list</strong>. He generates splits automatically.</div>
+        </div>
+        <div class="card green-top">
+          <div class="card-title"><span class="emoji">⚡</span> Tiny Compute Everywhere</div>
+          <div style="font-size:11.3px; color:#334155;">A Battalion sees <strong>3 companies</strong>, not 100 dots. Every commander only weighs his 2–4 direct units × a few tasks.</div>
+        </div>
+      </div>
     </div>
 
     <div class="callout">
-      <strong>📌 Where Dot Lab Is Today:</strong> Platoon Officer + Squads are live now. The off-map Captain is the next layer planned so multiple platoons can coordinate across the whole map.
+      <strong>🔭 Zoom Rule Still Holds:</strong> Battalion &amp; Company decide <strong>WHERE</strong>, Platoon decides <strong>HOW</strong>, Squads handle <strong>RIGHT NOW</strong> — all using the exact same task-splitting engine above Squad level.
     </div>
   </div>
 
   <div class="page-footer">
-    <span><strong>Dot Lab</strong> — How Each Brain Works</span>
-    <span>Page 2 of 11</span>
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
+    <span>Page 2 of 12</span>
   </div>
 </section>
 
-<!-- ==================== PAGE 3: THE MAP EACH BRAIN READS ==================== -->
+<!-- ==================== PAGE 3: THE MAP & AUTO KEY-SPOT GRAPH ==================== -->
 <section class="page">
   <div class="page-header green-accent">
     <div class="ph-left">
       <span class="ph-num">02</span>
-      <h2 class="ph-title">The Map Each Brain Reads</h2>
+      <h2 class="ph-title">The Map &amp; Auto-Detected Key-Terrain Graph</h2>
     </div>
-    <span class="ph-tag">3600 × 2200 Procedural Countryside</span>
+    <span class="ph-tag">3600 × 2200 Countryside</span>
   </div>
 
   <div class="content">
-    <!-- Top-down Map SVG -->
-    <div class="diagram-box" style="padding: 10px 12px;">
-      <svg viewBox="0 0 680 310" width="100%" height="296" xmlns="http://www.w3.org/2000/svg">
-        <!-- Base open field -->
-        <rect width="680" height="310" rx="10" fill="#e5e7eb"/>
-        <rect x="4" y="4" width="672" height="302" rx="8" fill="#d9e4c5" stroke="#94a3b8" stroke-width="1"/>
+    <!-- Top-down Map + Auto Key-Terrain Graph SVG -->
+    <div class="diagram-box" style="padding: 9px 11px;">
+      <svg viewBox="0 0 680 302" width="100%" height="288" xmlns="http://www.w3.org/2000/svg">
+        <rect width="680" height="302" rx="10" fill="#e5e7eb"/>
+        <rect x="4" y="4" width="672" height="294" rx="8" fill="#d9e4c5" stroke="#94a3b8"/>
 
         <!-- Open Field Label -->
-        <rect x="28" y="106" width="132" height="36" rx="6" fill="rgba(254,242,242,0.94)" stroke="#ef4444" stroke-dasharray="4 3"/>
-        <text x="94" y="121" fill="#b91c1c" font-size="10" font-weight="800" text-anchor="middle">⚠️ OPEN FIELD</text>
-        <text x="94" y="135" fill="#991b1b" font-size="9.5" text-anchor="middle">0% cover — danger!</text>
+        <rect x="24" y="102" width="128" height="34" rx="6" fill="rgba(254,242,242,0.95)" stroke="#ef4444" stroke-dasharray="4 3"/>
+        <text x="88" y="116" fill="#b91c1c" font-size="9.5" font-weight="800" text-anchor="middle">⚠️ OPEN FIELD</text>
+        <text x="88" y="129" fill="#991b1b" font-size="8.8" text-anchor="middle">0% cover — danger!</text>
 
         <!-- River -->
-        <path d="M 340 4 C 315 80, 375 145, 330 220 C 312 255, 335 285, 345 306" fill="none" stroke="#2563eb" stroke-width="38" opacity="0.72"/>
-        <path d="M 340 4 C 315 80, 375 145, 330 220 C 312 255, 335 285, 345 306" fill="none" stroke="#60a5fa" stroke-width="18" opacity="0.5"/>
-        <rect x="284" y="191" width="106" height="32" rx="6" fill="#1e3a8a" stroke="#93c5fd" stroke-width="1.2"/>
-        <text x="337" y="205" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">🌊 RIVER</text>
-        <text x="337" y="217" fill="#dbeafe" font-size="8.2" text-anchor="middle">Cross only at bridges</text>
+        <path d="M 340 4 C 315 80, 375 145, 330 220 C 312 255, 335 280, 345 298" fill="none" stroke="#2563eb" stroke-width="36" opacity="0.72"/>
+        <path d="M 340 4 C 315 80, 375 145, 330 220 C 312 255, 335 280, 345 298" fill="none" stroke="#60a5fa" stroke-width="16" opacity="0.5"/>
 
-        <!-- Bank Roads -->
-        <path d="M 275 4 C 260 95, 295 170, 265 306" fill="none" stroke="#9ca3af" stroke-width="9"/>
-        <path d="M 412 4 C 395 95, 435 170, 405 306" fill="none" stroke="#9ca3af" stroke-width="9"/>
-
-        <!-- Cross Roads through 3 bridges -->
-        <path d="M 4 58 Q 170 54, 336 58 Q 500 62, 676 54" fill="none" stroke="#9ca3af" stroke-width="10"/>
-        <path d="M 4 162 Q 180 166, 351 158 Q 515 152, 676 164" fill="none" stroke="#9ca3af" stroke-width="10"/>
-        <path d="M 4 260 Q 170 256, 330 258 Q 500 264, 676 254" fill="none" stroke="#9ca3af" stroke-width="10"/>
-
-        <!-- 3 Bridges -->
-        <rect x="311" y="47" width="48" height="22" rx="4" fill="#92400e" stroke="#f59e0b" stroke-width="2"/>
-        <text x="335" y="61" fill="#fef3c7" font-size="9" font-weight="800" text-anchor="middle">N. BRIDGE</text>
-
-        <rect x="326" y="147" width="48" height="22" rx="4" fill="#92400e" stroke="#f59e0b" stroke-width="2"/>
-        <text x="350" y="161" fill="#fef3c7" font-size="9" font-weight="800" text-anchor="middle">C. BRIDGE</text>
-
-        <rect x="305" y="247" width="48" height="22" rx="4" fill="#92400e" stroke="#f59e0b" stroke-width="2"/>
-        <text x="329" y="261" fill="#fef3c7" font-size="9" font-weight="800" text-anchor="middle">S. BRIDGE</text>
+        <!-- Bank & Cross Roads -->
+        <path d="M 272 4 C 258 95, 290 170, 262 298" fill="none" stroke="#9ca3af" stroke-width="8"/>
+        <path d="M 412 4 C 395 95, 435 170, 405 298" fill="none" stroke="#9ca3af" stroke-width="8"/>
+        <path d="M 4 56 Q 170 52, 336 56 Q 500 60, 676 52" fill="none" stroke="#9ca3af" stroke-width="9"/>
+        <path d="M 4 156 Q 180 160, 351 154 Q 515 148, 676 158" fill="none" stroke="#9ca3af" stroke-width="9"/>
+        <path d="M 4 254 Q 170 250, 330 252 Q 500 258, 676 248" fill="none" stroke="#9ca3af" stroke-width="9"/>
 
         <!-- Woods -->
-        <ellipse cx="165" cy="78" rx="68" ry="34" fill="#15803d" opacity="0.72" stroke="#14532d" stroke-width="1.5"/>
-        <text x="165" y="75" fill="#ffffff" font-size="10.5" font-weight="800" text-anchor="middle">🌲 WOODS</text>
-        <text x="165" y="89" fill="#dcfce7" font-size="9" text-anchor="middle">~45% cover • partial sight</text>
+        <ellipse cx="168" cy="74" rx="64" ry="30" fill="#15803d" opacity="0.72" stroke="#14532d" stroke-width="1.4"/>
+        <text x="168" y="72" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">🌲 WOODS</text>
+        <text x="168" y="84" fill="#dcfce7" font-size="8.5" text-anchor="middle">≈45% cover</text>
 
-        <ellipse cx="525" cy="95" rx="58" ry="30" fill="#15803d" opacity="0.72" stroke="#14532d" stroke-width="1.5"/>
-        <text x="525" y="99" fill="#ffffff" font-size="10" font-weight="800" text-anchor="middle">🌲 WOODS</text>
+        <ellipse cx="520" cy="86" rx="54" ry="26" fill="#15803d" opacity="0.72" stroke="#14532d" stroke-width="1.4"/>
+        <text x="520" y="90" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">🌲 WOODS</text>
 
-        <!-- Hills -->
-        <ellipse cx="545" cy="215" rx="72" ry="36" fill="#c2b280" opacity="0.65" stroke="#78716c" stroke-width="1.5"/>
-        <ellipse cx="545" cy="215" rx="46" ry="22" fill="#d6c79c" opacity="0.8" stroke="#78716c" stroke-width="1.2"/>
-        <text x="545" y="212" fill="#292524" font-size="10.5" font-weight="800" text-anchor="middle">⛰️ HILL</text>
-        <text x="545" y="225" fill="#44403c" font-size="9" font-weight="700" text-anchor="middle">+15% sight &amp; fire</text>
+        <!-- Hill -->
+        <ellipse cx="536" cy="206" rx="68" ry="34" fill="#c2b280" opacity="0.68" stroke="#78716c" stroke-width="1.4"/>
+        <ellipse cx="536" cy="206" rx="42" ry="20" fill="#d6c79c" opacity="0.82" stroke="#78716c" stroke-width="1.1"/>
+        <text x="536" y="203" fill="#292524" font-size="10" font-weight="800" text-anchor="middle">⛰️ HILL</text>
+        <text x="536" y="216" fill="#44403c" font-size="8.5" font-weight="700" text-anchor="middle">+15% sight &amp; fire</text>
 
-        <!-- Village Buildings -->
-        <rect x="148" y="215" width="28" height="20" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
-        <rect x="184" y="210" width="24" height="24" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
-        <rect x="162" y="242" width="32" height="18" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.5"/>
-        <text x="178" y="276" fill="#1e293b" font-size="10" font-weight="800" text-anchor="middle">🏘️ VILLAGE (~60% cover)</text>
+        <!-- Village & Wall -->
+        <rect x="148" y="208" width="26" height="19" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>
+        <rect x="180" y="204" width="22" height="22" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>
+        <rect x="160" y="233" width="30" height="17" rx="2" fill="#64748b" stroke="#1e293b" stroke-width="1.4"/>
+        <text x="176" y="268" fill="#1e293b" font-size="9.5" font-weight="800" text-anchor="middle">🏘️ VILLAGE (≈60% cover)</text>
 
-        <!-- Walls / Hedges -->
-        <line x1="226" y1="125" x2="270" y2="125" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-        <text x="248" y="116" fill="#1e293b" font-size="9.5" font-weight="800" text-anchor="middle">🧱 WALL (~60%)</text>
+        <line x1="214" y1="120" x2="254" y2="120" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+        <text x="234" y="111" fill="#1e293b" font-size="8.8" font-weight="800" text-anchor="middle">🧱 WALL (≈60%)</text>
 
-        <!-- Sight & Fire Rings on a Blue Squad -->
-        <circle cx="96" cy="222" r="56" fill="rgba(59,130,246,0.12)" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="5 3"/>
-        <circle cx="96" cy="222" r="46" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="3 3"/>
-        <circle cx="96" cy="222" r="7" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
-        <text x="96" y="294" fill="#1d4ed8" font-size="9.5" font-weight="800" text-anchor="middle">Sight 260 • Fire 250</text>
+        <!-- AUTO KEY-TERRAIN GRAPH OVERLAY (Gold nodes + travel-time edges) -->
+        <line x1="274" y1="156" x2="335" y2="56" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <line x1="274" y1="156" x2="350" y2="154" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <line x1="274" y1="156" x2="329" y2="252" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="5 3"/>
+        <line x1="274" y1="156" x2="176" y2="220" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <line x1="350" y1="154" x2="536" y2="206" stroke="#f59e0b" stroke-width="2.2" stroke-dasharray="5 3"/>
 
-        <!-- Fog of War overlay on far right -->
-        <rect x="598" y="4" width="78" height="302" rx="6" fill="#0f172a" opacity="0.58"/>
-        <text x="637" y="148" fill="#f8fafc" font-size="11" font-weight="800" text-anchor="middle">🌫️ FOG</text>
-        <text x="637" y="164" fill="#cbd5e1" font-size="9.5" text-anchor="middle">OF WAR</text>
+        <!-- Travel time labels on graph edges -->
+        <rect x="285" y="95" width="32" height="15" rx="4" fill="#0f172a"/>
+        <text x="301" y="106" fill="#fde68a" font-size="8.5" font-weight="800" text-anchor="middle">18s</text>
+        <rect x="288" y="196" width="32" height="15" rx="4" fill="#0f172a"/>
+        <text x="304" y="207" fill="#fde68a" font-size="8.5" font-weight="800" text-anchor="middle">20s</text>
+        <rect x="424" y="170" width="32" height="15" rx="4" fill="#0f172a"/>
+        <text x="440" y="181" fill="#fde68a" font-size="8.5" font-weight="800" text-anchor="middle">24s</text>
+
+        <!-- Crossroads Key Node -->
+        <circle cx="274" cy="156" r="10" fill="#f59e0b" stroke="#0f172a" stroke-width="2"/>
+        <text x="274" y="160" fill="#0f172a" font-size="9" font-weight="900" text-anchor="middle">X</text>
+
+        <!-- 3 Bridges (Key Nodes) -->
+        <rect x="311" y="45" width="48" height="22" rx="4" fill="#92400e" stroke="#facc15" stroke-width="2"/>
+        <text x="335" y="59" fill="#fef3c7" font-size="8.8" font-weight="800" text-anchor="middle">N. BRIDGE</text>
+
+        <rect x="326" y="143" width="48" height="22" rx="4" fill="#92400e" stroke="#facc15" stroke-width="2"/>
+        <text x="350" y="157" fill="#fef3c7" font-size="8.8" font-weight="800" text-anchor="middle">C. BRIDGE</text>
+
+        <rect x="305" y="241" width="48" height="22" rx="4" fill="#92400e" stroke="#facc15" stroke-width="2"/>
+        <text x="329" y="255" fill="#fef3c7" font-size="8.8" font-weight="800" text-anchor="middle">S. BRIDGE</text>
+
+        <!-- Sight/Fire rings -->
+        <circle cx="88" cy="216" r="50" fill="rgba(59,130,246,0.12)" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 3"/>
+        <circle cx="88" cy="216" r="41" fill="none" stroke="#f59e0b" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <circle cx="88" cy="216" r="6.5" fill="#2563eb" stroke="#ffffff" stroke-width="2"/>
+        <text x="88" y="282" fill="#1d4ed8" font-size="9" font-weight="800" text-anchor="middle">Sight 260 • Fire 250</text>
+
+        <!-- Fog of War -->
+        <rect x="602" y="4" width="74" height="294" rx="6" fill="#0f172a" opacity="0.58"/>
+        <text x="639" y="144" fill="#f8fafc" font-size="10.5" font-weight="800" text-anchor="middle">🌫️ FOG</text>
+        <text x="639" y="159" fill="#cbd5e1" font-size="9" text-anchor="middle">OF WAR</text>
       </svg>
-      <div class="diagram-caption">Every battle generates a fresh 3600 × 2200 countryside from a random seed — river, 2–4 bridges, roads, woods, hills, villages, and walls.</div>
+      <div class="diagram-caption">Gold dashed lines = <strong>Auto Key-Terrain Graph</strong> built at map generation: bridges, crossroads (X), hills, and villages linked with travel times.</div>
     </div>
 
-    <!-- Terrain Reference Table -->
+    <!-- Terrain Cheat Sheet -->
     <div>
-      <div class="section-label"><span class="emoji">🗺️</span> Terrain Cheat Sheet</div>
+      <div class="section-label"><span class="emoji">🗺️</span> Terrain &amp; Key-Spot Cheat Sheet</div>
       <table class="clean-table">
         <thead>
           <tr>
-            <th style="width: 22%;">Feature</th>
+            <th style="width: 24%;">Feature</th>
             <th style="width: 14%;" class="center">Cover</th>
-            <th style="width: 22%;">Movement &amp; Sight</th>
-            <th style="width: 42%;">Why Brains Care</th>
+            <th style="width: 26%;">Movement &amp; Sight</th>
+            <th style="width: 36%;">Role in Key-Terrain Graph</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <td><strong><span class="emoji">🌊</span> River &amp; <span class="emoji">🌉</span> Bridges</strong></td>
             <td class="center"><span class="badge slate">0%</span></td>
-            <td>River blocks crossing; 2–4 bridges allow it</td>
-            <td>Main choke points &amp; capture objectives</td>
+            <td>River blocks crossing; 2–4 bridges open</td>
+            <td>Top-level choke nodes &amp; capture objectives</td>
           </tr>
           <tr>
-            <td><strong><span class="emoji">🛣️</span> Roads</strong></td>
+            <td><strong><span class="emoji">🛣️</span> Roads &amp; Crossroads</strong></td>
             <td class="center"><span class="badge slate">0%</span></td>
-            <td>Run through each bridge + along each bank</td>
-            <td>Fast avenues and natural captain boundaries</td>
+            <td>Through each bridge + along each bank</td>
+            <td>Fast routes &amp; ideal central reserve nodes (X)</td>
           </tr>
           <tr>
             <td><strong><span class="emoji">🌲</span> Woods</strong></td>
             <td class="center"><span class="badge green">≈ 45%</span></td>
             <td>Passable; partly blocks sight</td>
-            <td>Best flanking routes to sneak around defenders</td>
+            <td>Safe flanking edges &amp; concealed staging spots</td>
           </tr>
           <tr>
             <td><strong><span class="emoji">⛰️</span> Hills</strong></td>
             <td class="center"><span class="badge gold">+15% range</span></td>
             <td>See and shoot 15% farther</td>
-            <td>Prime overwatch &amp; suppression spots</td>
+            <td>Overwatch nodes guarding bridges &amp; roads</td>
           </tr>
           <tr>
             <td><strong><span class="emoji">🏘️</span> Villages &amp; <span class="emoji">🧱</span> Walls</strong></td>
             <td class="center"><span class="badge blue">≈ 60%</span></td>
-            <td>Block movement &amp; sight; cover next to them</td>
-            <td>Strong defensive anchors and street fights</td>
+            <td>Block move &amp; sight; cover next to them</td>
+            <td>Stronghold &amp; fallback blocking nodes</td>
           </tr>
           <tr>
             <td><strong><span class="emoji">🌾</span> Open Fields</strong></td>
             <td class="center"><span class="badge red">0% Danger</span></td>
             <td>Wide open, fully exposed</td>
-            <td>High risk — officers avoid crossing without suppression</td>
+            <td>High-risk edges avoided without suppression</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <!-- Vision & Fog of War -->
     <div class="two-col">
       <div class="callout">
-        <strong>👁️ Vision &amp; Range:</strong> Both sides share <strong>260</strong> sight range and <strong>250</strong> firing range. Standing on a hill boosts both by <strong>+15%</strong>.
+        <strong>👁️ Vision &amp; Range:</strong> Both sides share <strong>260</strong> sight and <strong>250</strong> fire range (+15% on hills). Each side only knows what its squads <strong>see or remember</strong> (Fog of War).
       </div>
-      <div class="callout dark">
-        <strong>🌫️ Fog of War:</strong> No brain cheats. Each side only knows what its squads <strong>currently see</strong> or <strong>remember</strong> from past reports.
+      <div class="callout gold">
+        <strong>🔗 Why the Key-Spot Graph Matters:</strong> Commanders instantly know <em>"Can my reserve at Crossroads X reach North Bridge in 18s?"</em> — zero expensive pathfinding while scoring!
       </div>
     </div>
   </div>
 
   <div class="page-footer">
-    <span><strong>Dot Lab</strong> — How Each Brain Works</span>
-    <span>Page 3 of 11</span>
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
+    <span>Page 3 of 12</span>
   </div>
 </section>
 
-<!-- ==================== PAGE 4: CAPTAIN BRAIN ==================== -->
+<!-- ==================== PAGE 4: THE UNIVERSAL COMMANDER BRAIN ==================== -->
 <section class="page">
   <div class="page-header gold-accent">
     <div class="ph-left">
       <span class="ph-num">03</span>
-      <h2 class="ph-title"><span class="emoji">🎖️</span> Captain Brain (Utility AI)</h2>
+      <h2 class="ph-title">The Universal Commander Brain — 4 Inputs &amp; 1 Question</h2>
     </div>
-    <span class="ph-tag">Off-Map • Decides WHERE</span>
+    <span class="ph-tag">Same Code at Every Rank</span>
   </div>
 
   <div class="content">
-    <div class="callout gold">
-      <strong>🧭 Role:</strong> The Captain sits off-map and thinks in <strong>big map zones</strong> — bridges, roads, hills, towns, and the river line. He sets goals for each platoon and never micromanages individual squads.
+    <div class="callout dark" style="font-size: 13px;">
+      <strong>🎯 The One Question Every Commander Asks:</strong> <em>"Which of my units goes to which task, and how?"</em> — Whether he commands 3 squads, 3 platoons, or 3 companies, the job is always <strong>task allocation</strong>.
     </div>
 
-    <div class="two-col">
-      <div class="card blue-top">
-        <div class="card-title"><span class="emoji">👀</span> What He Looks At</div>
-        <ul class="icon-list">
-          <li><span class="li-ico emoji">⏱️</span><span><strong>Mission &amp; time left:</strong> Do we need to attack now or hold our lead?</span></li>
-          <li><span class="li-ico emoji">💪</span><span><strong>Platoon strength &amp; fatigue:</strong> Which platoon is fresh vs worn down?</span></li>
-          <li><span class="li-ico emoji">🗺️</span><span><strong>Big map features:</strong> Bridges, road network, hills, towns, river bends.</span></li>
-          <li><span class="li-ico emoji">👁️</span><span><strong>Enemy reports:</strong> Often a few seconds old — he plans with uncertainty.</span></li>
-          <li><span class="li-ico emoji">📻</span><span><strong>Platoon reports:</strong> Captured objectives, heavy losses, requests for help.</span></li>
-        </ul>
-      </div>
-
-      <div class="card gold-top">
-        <div class="card-title"><span class="emoji">🎯</span> What He Decides</div>
-        <ul class="icon-list">
-          <li><span class="li-ico emoji">🏁</span><span><strong>Platoon goal:</strong> Clear mission like <em>"Take the north bridge."</em></span></li>
-          <li><span class="li-ico emoji">🚧</span><span><strong>Limits / boundaries:</strong> Keep lanes clean, e.g. <em>"Stay north of the road."</em></span></li>
-          <li><span class="li-ico emoji">⚡</span><span><strong>Priority &amp; timing:</strong> Who pushes first, who holds, who supports.</span></li>
-          <li><span class="li-ico emoji">🔄</span><span><strong>When to switch goals:</strong> Flip from <em>Attack</em> → <em>Hold</em> once the bridge is won, or launch a <em>Counterattack</em>.</span></li>
-        </ul>
+    <!-- 4 Inputs Grid -->
+    <div>
+      <div class="section-label"><span class="emoji">📥</span> The 4 Inputs Every Commander Reads</div>
+      <div class="two-col">
+        <div class="card gold-top">
+          <div class="card-title"><span class="emoji">📋</span> 1. Tasks From Above (A List + Purpose)</div>
+          <ul class="icon-list">
+            <li><span class="li-ico emoji">⭐</span><span>A <strong>list of 1 or more tasks</strong>, each tagged with priority (e.g., <em>"Hold North Bridge ⭐ High"</em>, <em>"Hold South Bridge — Normal"</em>).</span></li>
+            <li><span class="li-ico emoji">🧭</span><span>Plus the <strong>PURPOSE / Intent</strong>: <em>"Keep the enemy from crossing the river."</em></span></li>
+          </ul>
+        </div>
+        <div class="card blue-top">
+          <div class="card-title"><span class="emoji">🪖</span> 2. His Direct Units (2–4 Summarized)</div>
+          <ul class="icon-list">
+            <li><span class="li-ico emoji">📊</span><span>Only the <strong>2–4 units directly under him</strong>, each summarized as a simple strength/capability score.</span></li>
+            <li><span class="li-ico emoji">🔍</span><span>A Battalion sees <em>"Company 1: 85% strength"</em> — never individual soldiers.</span></li>
+          </ul>
+        </div>
+        <div class="card green-top">
+          <div class="card-title"><span class="emoji">🗺️</span> 3. Key Spots on the Map (Auto Graph)</div>
+          <ul class="icon-list">
+            <li><span class="li-ico emoji">🌉</span><span>Auto-detected <strong>bridges, hills, villages, crossroads</strong> connected by routes &amp; travel times.</span></li>
+            <li><span class="li-ico emoji">⏱️</span><span>Lets the brain check reserve reachability and cover quality in microseconds.</span></li>
+          </ul>
+        </div>
+        <div class="card red-top">
+          <div class="card-title"><span class="emoji">👁️</span> 4. Known Enemy (From Reports)</div>
+          <ul class="icon-list">
+            <li><span class="li-ico emoji">📻</span><span>Enemy sightings rolled up from subordinate reports (with age/uncertainty).</span></li>
+            <li><span class="li-ico emoji">🌫️</span><span>Unscouted bridges carry uncertainty risk until a scout checks them.</span></li>
+          </ul>
+        </div>
       </div>
     </div>
 
-    <!-- Captain Big-Zones SVG -->
-    <div class="diagram-box" style="padding: 12px 14px;">
-      <svg viewBox="0 0 680 280" width="100%" height="268" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="capArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
-          </marker>
-        </defs>
-        <rect width="680" height="280" rx="10" fill="#0f172a"/>
+    <!-- Old vs New Contrast Diagram -->
+    <div>
+      <div class="section-label"><span class="emoji">🔀</span> Key Shift in v2: Options Are GENERATED, Not Hand-Written</div>
+      <div class="diagram-box" style="padding: 12px 14px;">
+        <svg viewBox="0 0 680 184" width="100%" height="176" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="genArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+            </marker>
+          </defs>
+          <!-- Old way box -->
+          <rect x="12" y="14" width="246" height="156" rx="11" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.8"/>
+          <text x="135" y="38" fill="#b91c1c" font-size="12" font-weight="800" text-anchor="middle">❌ OLD: Hand-Made Option Menu</text>
+          <text x="28" y="64" fill="#7f1d1d" font-size="11">• Fixed list: "Advance / Flank / Hold"</text>
+          <text x="28" y="84" fill="#7f1d1d" font-size="11">• Assumes 1 platoon vs 1 bridge</text>
+          <text x="28" y="104" fill="#7f1d1d" font-size="11">• Breaks if given 2 bridges at once</text>
+          <text x="28" y="124" fill="#7f1d1d" font-size="11">• Needs new code for a Battalion</text>
+          <rect x="28" y="138" width="214" height="22" rx="6" fill="#fee2e2"/>
+          <text x="135" y="153" fill="#991b1b" font-size="10" font-weight="800" text-anchor="middle">Feels directed • Doesn't scale</text>
 
-        <!-- Big Zones Grid -->
-        <rect x="16" y="16" width="298" height="116" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="2" stroke-dasharray="6 4"/>
-        <text x="30" y="38" fill="#93c5fd" font-size="11.5" font-weight="800">ZONE A: NORTH BRIDGE SECTOR</text>
-        <text x="30" y="55" fill="#cbd5e1" font-size="10.5">Woods approach • Closest crossing</text>
+          <!-- Arrow -->
+          <line x1="264" y1="92" x2="298" y2="92" stroke="#10b981" stroke-width="4" marker-end="url(#genArr)"/>
 
-        <rect x="16" y="148" width="298" height="116" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
-        <text x="30" y="170" fill="#94a3b8" font-size="11.5" font-weight="800">ZONE B: SOUTH VILLAGE &amp; BRIDGE</text>
-        <text x="30" y="187" fill="#94a3b8" font-size="10.5">Open field crossing • Hold / screen</text>
-
-        <!-- River divider -->
-        <rect x="326" y="16" width="28" height="248" rx="6" fill="#1d4ed8" opacity="0.65"/>
-        <rect x="318" y="64" width="44" height="22" rx="4" fill="#b45309" stroke="#facc15" stroke-width="1.5"/>
-        <text x="340" y="79" fill="#fef3c7" font-size="9.5" font-weight="800" text-anchor="middle">N. BR</text>
-        <rect x="318" y="196" width="44" height="22" rx="4" fill="#78350f" stroke="#94a3b8" stroke-width="1.2"/>
-        <text x="340" y="211" fill="#e2e8f0" font-size="9.5" font-weight="700" text-anchor="middle">S. BR</text>
-
-        <!-- Boundary Line -->
-        <line x1="16" y1="140" x2="664" y2="140" stroke="#facc15" stroke-width="2" stroke-dasharray="8 5"/>
-        <rect x="442" y="129" width="198" height="22" rx="11" fill="#facc15"/>
-        <text x="541" y="144" fill="#0f172a" font-size="10" font-weight="800" text-anchor="middle">LIMIT: Stay north of main road</text>
-
-        <!-- East Side Zones -->
-        <rect x="366" y="16" width="298" height="116" rx="8" fill="#1e293b" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="6 4"/>
-        <text x="380" y="38" fill="#fca5a5" font-size="11.5" font-weight="800">ENEMY NORTH BANK</text>
-        <circle cx="430" cy="84" r="18" fill="rgba(239,68,68,0.22)" stroke="#f87171" stroke-width="2" stroke-dasharray="4 3"/>
-        <text x="430" y="89" fill="#fca5a5" font-size="15" font-weight="800" text-anchor="middle">?</text>
-        <text x="458" y="80" fill="#fca5a5" font-size="10.5" font-weight="700">Last seen 18s ago</text>
-        <text x="458" y="95" fill="#94a3b8" font-size="9.5">(1 enemy squad reported)</text>
-
-        <rect x="366" y="148" width="298" height="116" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4"/>
-        <text x="380" y="170" fill="#94a3b8" font-size="11.5" font-weight="800">ENEMY SOUTH HILLS</text>
-        <text x="380" y="190" fill="#64748b" font-size="10.5">Unscouted — Fog of War</text>
-
-        <!-- Blue Platoon 1 Order Arrow -->
-        <rect x="34" y="74" width="136" height="44" rx="8" fill="#2563eb"/>
-        <text x="102" y="93" fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle">⭐ Blue Platoon 1</text>
-        <text x="102" y="109" fill="#dbeafe" font-size="10" text-anchor="middle">"Take North Bridge"</text>
-        <line x1="174" y1="92" x2="310" y2="76" stroke="#60a5fa" stroke-width="3.5" marker-end="url(#capArr)"/>
-      </svg>
-      <div class="diagram-caption">How the Captain sees the battlefield: macro sectors, platoon goals, road boundaries, and time-stamped enemy intelligence.</div>
+          <!-- New way box -->
+          <rect x="306" y="14" width="362" height="156" rx="11" fill="#ecfdf5" stroke="#34d399" stroke-width="2"/>
+          <text x="487" y="38" fill="#047857" font-size="12" font-weight="800" text-anchor="middle">✅ NEW (v2): Generated Task Splits</text>
+          <text x="322" y="64" fill="#064e3b" font-size="11">• Reads ANY task list (1, 2, 3+ objectives)</text>
+          <text x="322" y="84" fill="#064e3b" font-size="11">• Auto-generates ways to split his 2–4 units across tasks</text>
+          <text x="322" y="104" fill="#064e3b" font-size="11">• Includes Reserve 🪑, Screen 👁️, and Scout 🔍 variants</text>
+          <text x="322" y="124" fill="#064e3b" font-size="11">• Scores every split with the same 7 factors &amp; picks best</text>
+          <rect x="322" y="138" width="330" height="22" rx="6" fill="#d1fae5"/>
+          <text x="487" y="153" fill="#065f46" font-size="10" font-weight="800" text-anchor="middle">Works identically for Platoon, Company, or Battalion!</text>
+        </svg>
+      </div>
     </div>
 
-    <!-- Goal Switching Strip -->
-    <div class="card navy-top">
-      <div class="card-title"><span class="emoji">🔄</span> How the Captain Switches Goals Mid-Battle</div>
-      <div class="three-col">
-        <div style="background:#eff6ff; border-radius:8px; padding:8px 10px;">
-          <div style="font-size:12px; font-weight:800; color:#1d4ed8;">1. ATTACK 🏁</div>
-          <div style="font-size:11px; color:#1e3a8a; margin-top:2px;">Picks the best bridge (woods cover, closest) and sends Platoon 1.</div>
-        </div>
-        <div style="background:#ecfdf5; border-radius:8px; padding:8px 10px;">
-          <div style="font-size:12px; font-weight:800; color:#047857;">2. HOLD 🛡️</div>
-          <div style="font-size:11px; color:#065f46; margin-top:2px;">Bridge taken! Re-scores and switches mission to defend &amp; dig in.</div>
-        </div>
-        <div style="background:#fef2f2; border-radius:8px; padding:8px 10px;">
-          <div style="font-size:12px; font-weight:800; color:#b91c1c;">3. COUNTERATTACK ⚔️</div>
-          <div style="font-size:11px; color:#7f1d1d; margin-top:2px;">Enemy captain hears the bridge fell and redirects fresh troops.</div>
-        </div>
-      </div>
+    <div class="callout green">
+      <strong>✂️ Smart Pruning Keeps It Tiny:</strong> With 3 units and 2–3 tasks, there are only ~10–25 sensible splits (once we skip silly ones like leaving a high-priority task empty). The brain evaluates them in <strong>under 1 ms</strong>.
     </div>
   </div>
 
   <div class="page-footer">
-    <span><strong>Dot Lab</strong> — How Each Brain Works</span>
-    <span>Page 4 of 11</span>
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
+    <span>Page 4 of 12</span>
   </div>
 </section>
 
-<!-- ==================== PAGE 5: PLATOON OFFICER PART A ==================== -->
+<!-- ==================== PAGE 5: 7 SPLIT-SCORING FACTORS & 6-STEP LOOP ==================== -->
 <section class="page">
   <div class="page-header">
     <div class="ph-left">
-      <span class="ph-num">04A</span>
-      <h2 class="ph-title"><span class="emoji">⭐</span> Platoon Officer Brain — Inputs, Roles &amp; Formations</h2>
+      <span class="ph-num">04</span>
+      <h2 class="ph-title">Scoring a Split — 7 Factors &amp; The 6-Step Loop</h2>
     </div>
-    <span class="ph-tag">Main Section • Utility AI</span>
-  </div>
-
-  <div class="content">
-    <div class="two-col">
-      <div class="card blue-top">
-        <div class="card-title"><span class="emoji">👀</span> What He Looks At</div>
-        <ul class="icon-list">
-          <li><span class="li-ico emoji">📜</span><span><strong>Captain's goal &amp; limits:</strong> What bridge to take and where to stay.</span></li>
-          <li><span class="li-ico emoji">🔰</span><span><strong>Squad status:</strong> Strength, morale, and who is pinned.</span></li>
-          <li><span class="li-ico emoji">🌲</span><span><strong>Local terrain:</strong> Cover, woods, walls, open ground, sight lines.</span></li>
-          <li><span class="li-ico emoji">👁️</span><span><strong>Seen &amp; remembered enemies:</strong> Known defenders + uncertain spots.</span></li>
-          <li><span class="li-ico emoji">⚠️</span><span><strong>Flank risk:</strong> Exposed sides or danger of a 3-vs-1 trap.</span></li>
-          <li><span class="li-ico emoji">📻</span><span><strong>Squad reports:</strong> Fresh contact, pinned alerts, or "in position."</span></li>
-        </ul>
-      </div>
-
-      <div class="card navy-top">
-        <div class="card-title"><span class="emoji">🎯</span> What He Decides</div>
-        <ul class="icon-list">
-          <li><span class="li-ico emoji">🧠</span><span><strong>The tactical plan:</strong> Advance, Flank, Fix-and-Flank, Hold, or Fall Back.</span></li>
-          <li><span class="li-ico emoji">🎭</span><span><strong>Each squad's role:</strong> Assigns A, B, and C to work as a team.</span></li>
-          <li><span class="li-ico emoji">📐</span><span><strong>Where &amp; what formation:</strong> Destination + Wedge, Line, or Spread.</span></li>
-          <li><span class="li-ico emoji">🪑</span><span><strong>Reserve timing:</strong> Holds Squad C back until the decisive moment.</span></li>
-          <li><span class="li-ico emoji">📡</span><span><strong>Reporting up:</strong> Tells the Captain when a bridge falls or help is needed.</span></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- 6 Squad Roles -->
-    <div>
-      <div class="section-label"><span class="emoji">🎭</span> The 6 Squad Roles He Hands Out</div>
-      <div class="role-grid">
-        <div class="role-card">
-          <div class="rc-ico emoji">💥</div>
-          <div>
-            <div class="rc-name">Suppress</div>
-            <div class="rc-desc">Pour fire onto the enemy to keep their heads down and pin them.</div>
-          </div>
-        </div>
-        <div class="role-card">
-          <div class="rc-ico emoji">🔄</div>
-          <div>
-            <div class="rc-name">Flank</div>
-            <div class="rc-desc">Move wide through cover (like woods) to hit the enemy's side.</div>
-          </div>
-        </div>
-        <div class="role-card">
-          <div class="rc-ico emoji">⚔️</div>
-          <div>
-            <div class="rc-name">Assault</div>
-            <div class="rc-desc">Close in and clear the position once the target is pinned.</div>
-          </div>
-        </div>
-        <div class="role-card">
-          <div class="rc-ico emoji">👁️</div>
-          <div>
-            <div class="rc-name">Overwatch</div>
-            <div class="rc-desc">Guard an avenue from high ground or cover while others move.</div>
-          </div>
-        </div>
-        <div class="role-card">
-          <div class="rc-ico emoji">🪑</div>
-          <div>
-            <div class="rc-name">Reserve</div>
-            <div class="rc-desc">Stay safe and ready to plug a gap or exploit a breakthrough.</div>
-          </div>
-        </div>
-        <div class="role-card">
-          <div class="rc-ico emoji">🔍</div>
-          <div>
-            <div class="rc-name">Scout</div>
-            <div class="rc-desc">Push ahead carefully to lift Fog of War and spot defenders.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 3 Formations SVG -->
-    <div>
-      <div class="section-label"><span class="emoji">📐</span> Platoon Formations (Both a Scoring Input &amp; Part of the Chosen Option)</div>
-      <div class="three-col">
-        <div class="diagram-box" style="padding:10px;">
-          <svg viewBox="0 0 190 95" width="100%" height="88" xmlns="http://www.w3.org/2000/svg">
-            <rect width="190" height="95" rx="8" fill="#0f172a"/>
-            <polygon points="95,18 46,74 144,74" fill="rgba(59,130,246,0.18)" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4 3"/>
-            <circle cx="95" cy="24" r="7" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-            <circle cx="54" cy="70" r="7" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-            <circle cx="136" cy="70" r="7" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-            <text x="95" y="13" fill="#93c5fd" font-size="9" font-weight="700" text-anchor="middle">A</text>
-            <text x="40" y="74" fill="#93c5fd" font-size="9" font-weight="700" text-anchor="middle">B</text>
-            <text x="150" y="74" fill="#93c5fd" font-size="9" font-weight="700" text-anchor="middle">C</text>
-          </svg>
-          <div style="font-size:12.5px; font-weight:800; margin-top:6px;">🔺 Wedge — Advance</div>
-          <div style="font-size:10.8px; color:#475569; text-align:center;">Flexible shape; guards flanks while moving into unknown ground.</div>
-        </div>
-
-        <div class="diagram-box" style="padding:10px;">
-          <svg viewBox="0 0 190 95" width="100%" height="88" xmlns="http://www.w3.org/2000/svg">
-            <rect width="190" height="95" rx="8" fill="#0f172a"/>
-            <line x1="34" y1="54" x2="156" y2="54" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 3"/>
-            <circle cx="48" cy="54" r="7" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-            <circle cx="95" cy="54" r="7" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-            <circle cx="142" cy="54" r="7" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-            <line x1="48" y1="40" x2="48" y2="18" stroke="#facc15" stroke-width="2"/>
-            <line x1="95" y1="40" x2="95" y2="18" stroke="#facc15" stroke-width="2"/>
-            <line x1="142" y1="40" x2="142" y2="18" stroke="#facc15" stroke-width="2"/>
-            <text x="95" y="80" fill="#fde68a" font-size="9.5" font-weight="700" text-anchor="middle">MAX FIRE FORWARD</text>
-          </svg>
-          <div style="font-size:12.5px; font-weight:800; margin-top:6px;">➖ Line — Assault</div>
-          <div style="font-size:10.8px; color:#475569; text-align:center;">All squads abreast for maximum firepower onto an objective.</div>
-        </div>
-
-        <div class="diagram-box" style="padding:10px;">
-          <svg viewBox="0 0 190 95" width="100%" height="88" xmlns="http://www.w3.org/2000/svg">
-            <rect width="190" height="95" rx="8" fill="#0f172a"/>
-            <circle cx="34" cy="48" r="22" fill="rgba(59,130,246,0.14)" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 3"/>
-            <circle cx="95" cy="36" r="22" fill="rgba(59,130,246,0.14)" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 3"/>
-            <circle cx="156" cy="52" r="22" fill="rgba(59,130,246,0.14)" stroke="#60a5fa" stroke-width="1" stroke-dasharray="3 3"/>
-            <circle cx="34" cy="48" r="6.5" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-            <circle cx="95" cy="36" r="6.5" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-            <circle cx="156" cy="52" r="6.5" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-          </svg>
-          <div style="font-size:12.5px; font-weight:800; margin-top:6px;">⋯ Spread — Screen</div>
-          <div style="font-size:10.8px; color:#475569; text-align:center;">Wide spacing to cover lots of ground and watch for flankers.</div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="page-footer">
-    <span><strong>Dot Lab</strong> — How Each Brain Works</span>
-    <span>Page 5 of 11</span>
-  </div>
-</section>
-
-<!-- ==================== PAGE 6: PLATOON OFFICER PART B ==================== -->
-<section class="page">
-  <div class="page-header">
-    <div class="ph-left">
-      <span class="ph-num">04B</span>
-      <h2 class="ph-title"><span class="emoji">⭐</span> Platoon Officer — 7 Factors &amp; 6-Step Decision Loop</h2>
-    </div>
-    <span class="ph-tag">How Utility Scoring Works</span>
+    <span class="ph-tag">Utility AI Over Generated Splits</span>
   </div>
 
   <div class="content">
     <div>
-      <div class="section-label"><span class="emoji">⚖️</span> The 7 Scoring Factors (Every Option Gets Scored 0 to 1 on Each)</div>
+      <div class="section-label"><span class="emoji">⚖️</span> The 7 Scoring Factors for Every Generated Split (0 to 1 Each)</div>
       <div class="factor-grid">
         <div class="factor-item">
           <div class="factor-num">1</div>
           <div>
-            <div class="factor-title"><span class="emoji">💪</span> Capability</div>
-            <div class="factor-desc">Do my squads have enough soldiers, morale, and unpinned firepower to pull this off?</div>
+            <div class="factor-title"><span class="emoji">💪</span> Coverage vs Threat</div>
+            <div class="factor-desc">Does each task get enough unit strength to handle the known or expected enemy there?</div>
           </div>
         </div>
         <div class="factor-item">
           <div class="factor-num">2</div>
           <div>
-            <div class="factor-title"><span class="emoji">🌲</span> Positions &amp; Terrain</div>
-            <div class="factor-desc">Does this route use woods, walls, or hills — or force us through open fields?</div>
+            <div class="factor-title"><span class="emoji">⭐</span> Priority Covered</div>
+            <div class="factor-desc">Are high-priority tasks strongly backed — never starved for a low-priority spot?</div>
           </div>
         </div>
         <div class="factor-item">
           <div class="factor-num">3</div>
           <div>
-            <div class="factor-title"><span class="emoji">🏁</span> Final Goal</div>
-            <div class="factor-desc">How directly does this option advance the Captain's mission (e.g., take north bridge)?</div>
+            <div class="factor-title"><span class="emoji">🤝</span> Concentration / Mutual Support</div>
+            <div class="factor-desc">Avoids spreading too thin; nearby units can support each other instead of fighting alone.</div>
           </div>
         </div>
         <div class="factor-item">
           <div class="factor-num">4</div>
           <div>
-            <div class="factor-title"><span class="emoji">📐</span> Formation &amp; Spacing</div>
-            <div class="factor-desc">Are my squads already in a good shape to do this, or bunched up / out of place?</div>
+            <div class="factor-title"><span class="emoji">🪑</span> Reserve Reach</div>
+            <div class="factor-desc">Can a held reserve reach every threatened task in time using the key-terrain travel times?</div>
           </div>
         </div>
         <div class="factor-item">
           <div class="factor-num">5</div>
           <div>
-            <div class="factor-title"><span class="emoji">👁️</span> Enemy Picture</div>
-            <div class="factor-desc">What enemies do we see or remember — and how much unknown Fog of War is ahead?</div>
+            <div class="factor-title"><span class="emoji">🌲</span> Terrain &amp; Cover</div>
+            <div class="factor-desc">Do the assigned positions use woods, walls, villages, or hills rather than open fields?</div>
           </div>
         </div>
         <div class="factor-item">
           <div class="factor-num">6</div>
           <div>
             <div class="factor-title"><span class="emoji">⚠️</span> Risk (1 = Safe)</div>
-            <div class="factor-desc">Chance of getting flanked, caught 3-vs-1, or cut down crossing open ground.</div>
+            <div class="factor-desc">Penalizes exposed flanks, 3-vs-1 traps, blind spots, or crossing open ground under fire.</div>
           </div>
         </div>
         <div class="factor-item span-2">
           <div class="factor-num">7</div>
           <div>
             <div class="factor-title"><span class="emoji">🔒</span> Commitment Bonus</div>
-            <div class="factor-desc">Extra points for sticking with the current plan so the officer doesn't flip-flop every second when scores are close.</div>
+            <div class="factor-desc">Bonus for keeping the current split so commanders don't flip-flop units back and forth on tiny score changes.</div>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- 6-Step Decision Flow SVG -->
+    <!-- Updated 6-Step Loop SVG -->
     <div>
-      <div class="section-label"><span class="emoji">🔁</span> How One Decision Is Made — 6 Steps</div>
-      <div class="diagram-box" style="padding: 12px 14px;">
-        <svg viewBox="0 0 680 285" width="100%" height="272" xmlns="http://www.w3.org/2000/svg">
+      <div class="section-label"><span class="emoji">🔁</span> The 6-Step Commander Loop (Same at Battalion, Company, &amp; Platoon)</div>
+      <div class="diagram-box" style="padding: 10px 12px;">
+        <svg viewBox="0 0 680 278" width="100%" height="266" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="flowArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="lArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
             </marker>
-            <marker id="loopArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <marker id="lLoop" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
             </marker>
           </defs>
 
-          <!-- Top Row: Steps 1, 2, 3 -->
-          <rect x="14" y="16" width="194" height="92" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
-          <circle cx="38" cy="40" r="13" fill="#2563eb"/>
-          <text x="38" y="45" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">1</text>
-          <text x="60" y="45" fill="#ffffff" font-size="14" font-weight="800">👀 Look</text>
-          <text x="28" y="70" fill="#cbd5e1" font-size="11">Read map, squad health,</text>
-          <text x="28" y="86" fill="#cbd5e1" font-size="11">seen enemies &amp; goal.</text>
+          <!-- Top Row: 1, 2, 3 -->
+          <rect x="14" y="14" width="194" height="88" rx="11" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+          <circle cx="38" cy="38" r="12" fill="#2563eb"/>
+          <text x="38" y="42" fill="#fff" font-size="11.5" font-weight="800" text-anchor="middle">1</text>
+          <text x="58" y="42" fill="#ffffff" font-size="13.5" font-weight="800">👀 Look</text>
+          <text x="26" y="66" fill="#cbd5e1" font-size="10.6">Read 4 inputs: tasks, units,</text>
+          <text x="26" y="81" fill="#cbd5e1" font-size="10.6">key-spot graph &amp; enemy.</text>
 
-          <line x1="210" y1="62" x2="238" y2="62" stroke="#2563eb" stroke-width="3" marker-end="url(#flowArr)"/>
+          <line x1="210" y1="58" x2="238" y2="58" stroke="#2563eb" stroke-width="3" marker-end="url(#lArr)"/>
 
-          <rect x="243" y="16" width="194" height="92" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
-          <circle cx="267" cy="40" r="13" fill="#2563eb"/>
-          <text x="267" y="45" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">2</text>
-          <text x="289" y="45" fill="#ffffff" font-size="14" font-weight="800">📋 List Options</text>
-          <text x="257" y="70" fill="#cbd5e1" font-size="11">Advance center, Flank left,</text>
-          <text x="257" y="86" fill="#cbd5e1" font-size="11">Hold, Fall back, etc.</text>
+          <rect x="243" y="14" width="194" height="88" rx="11" fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+          <circle cx="267" cy="38" r="12" fill="#f59e0b"/>
+          <text x="267" y="42" fill="#0f172a" font-size="11.5" font-weight="800" text-anchor="middle">2</text>
+          <text x="287" y="42" fill="#fde68a" font-size="13.5" font-weight="800">🔀 Generate Splits</text>
+          <text x="255" y="66" fill="#cbd5e1" font-size="10.6">Build candidate unit→task</text>
+          <text x="255" y="81" fill="#cbd5e1" font-size="10.6">splits + reserve / screen.</text>
 
-          <line x1="439" y1="62" x2="467" y2="62" stroke="#2563eb" stroke-width="3" marker-end="url(#flowArr)"/>
+          <line x1="439" y1="58" x2="467" y2="58" stroke="#2563eb" stroke-width="3" marker-end="url(#lArr)"/>
 
-          <rect x="472" y="16" width="194" height="92" rx="12" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
-          <circle cx="496" cy="40" r="13" fill="#2563eb"/>
-          <text x="496" y="45" fill="#fff" font-size="12" font-weight="800" text-anchor="middle">3</text>
-          <text x="518" y="45" fill="#ffffff" font-size="14" font-weight="800">🎚️ Score 0–1</text>
-          <text x="486" y="70" fill="#cbd5e1" font-size="11">Rate each option on all</text>
-          <text x="486" y="86" fill="#cbd5e1" font-size="11">7 factors (0 = bad, 1 = great).</text>
+          <rect x="472" y="14" width="194" height="88" rx="11" fill="#0f172a" stroke="#3b82f6" stroke-width="2"/>
+          <circle cx="496" cy="38" r="12" fill="#2563eb"/>
+          <text x="496" y="42" fill="#fff" font-size="11.5" font-weight="800" text-anchor="middle">3</text>
+          <text x="516" y="42" fill="#ffffff" font-size="13.5" font-weight="800">⚖️ Score Each</text>
+          <text x="484" y="66" fill="#cbd5e1" font-size="10.6">Rate all 7 factors (0–1),</text>
+          <text x="484" y="81" fill="#cbd5e1" font-size="10.6">multiply by weights &amp; sum.</text>
 
-          <!-- Connector 3 -> 4 -->
-          <path d="M 569 110 L 569 144" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#flowArr)"/>
+          <path d="M 569 104 L 569 138" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#lArr)"/>
 
-          <!-- Bottom Row: Steps 6, 5, 4 (right to left flow) -->
-          <rect x="472" y="150" width="194" height="92" rx="12" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
-          <circle cx="496" cy="174" r="13" fill="#facc15"/>
-          <text x="496" y="179" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">4</text>
-          <text x="518" y="179" fill="#ffffff" font-size="14" font-weight="800">🧮 Weight &amp; Add</text>
-          <text x="486" y="204" fill="#dbeafe" font-size="11">Multiply each factor by the</text>
-          <text x="486" y="220" fill="#dbeafe" font-size="11">officer's weights &amp; sum.</text>
+          <!-- Bottom Row: 6, 5, 4 -->
+          <rect x="472" y="144" width="194" height="88" rx="11" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+          <circle cx="496" cy="168" r="12" fill="#34d399"/>
+          <text x="496" y="172" fill="#064e3b" font-size="11.5" font-weight="800" text-anchor="middle">4</text>
+          <text x="516" y="172" fill="#ffffff" font-size="13.5" font-weight="800">🏆 Pick Winner</text>
+          <text x="484" y="196" fill="#d1fae5" font-size="10.6">Select top-scoring split</text>
+          <text x="484" y="211" fill="#d1fae5" font-size="10.6">(with commitment bonus).</text>
 
-          <line x1="470" y1="196" x2="442" y2="196" stroke="#2563eb" stroke-width="3" marker-end="url(#flowArr)"/>
+          <line x1="470" y1="188" x2="442" y2="188" stroke="#2563eb" stroke-width="3" marker-end="url(#lArr)"/>
 
-          <rect x="243" y="150" width="194" height="92" rx="12" fill="#065f46" stroke="#34d399" stroke-width="2"/>
-          <circle cx="267" cy="174" r="13" fill="#34d399"/>
-          <text x="267" y="179" fill="#064e3b" font-size="12" font-weight="800" text-anchor="middle">5</text>
-          <text x="289" y="179" fill="#ffffff" font-size="14" font-weight="800">🏆 Pick Top Score</text>
-          <text x="257" y="204" fill="#d1fae5" font-size="11">Choose winning plan &amp;</text>
-          <text x="257" y="220" fill="#d1fae5" font-size="11">hand out squad tasks.</text>
+          <rect x="243" y="144" width="194" height="88" rx="11" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2"/>
+          <circle cx="267" cy="168" r="12" fill="#facc15"/>
+          <text x="267" y="172" fill="#0f172a" font-size="11.5" font-weight="800" text-anchor="middle">5</text>
+          <text x="287" y="172" fill="#ffffff" font-size="13.5" font-weight="800">📜 Send Orders</text>
+          <text x="255" y="196" fill="#dbeafe" font-size="10.6">Hand each unit its Task +</text>
+          <text x="255" y="211" fill="#dbeafe" font-size="10.6">Priority + PURPOSE (Why).</text>
 
-          <line x1="241" y1="196" x2="213" y2="196" stroke="#2563eb" stroke-width="3" marker-end="url(#flowArr)"/>
+          <line x1="241" y1="188" x2="213" y2="188" stroke="#2563eb" stroke-width="3" marker-end="url(#lArr)"/>
 
-          <rect x="14" y="150" width="194" height="92" rx="12" fill="#78350f" stroke="#facc15" stroke-width="2"/>
-          <circle cx="38" cy="174" r="13" fill="#facc15"/>
-          <text x="38" y="179" fill="#0f172a" font-size="12" font-weight="800" text-anchor="middle">6</text>
-          <text x="60" y="179" fill="#ffffff" font-size="14" font-weight="800">📻 Wait for News</text>
-          <text x="28" y="204" fill="#fef3c7" font-size="11">Wait for a squad report or</text>
-          <text x="28" y="220" fill="#fef3c7" font-size="11">check-in timer, then repeat!</text>
+          <rect x="14" y="144" width="194" height="88" rx="11" fill="#78350f" stroke="#facc15" stroke-width="2"/>
+          <circle cx="38" cy="168" r="12" fill="#facc15"/>
+          <text x="38" y="172" fill="#0f172a" font-size="11.5" font-weight="800" text-anchor="middle">6</text>
+          <text x="58" y="172" fill="#ffffff" font-size="13.5" font-weight="800">📻 Wait for News</text>
+          <text x="26" y="196" fill="#fef3c7" font-size="10.6">Wait for rolled-up reports</text>
+          <text x="26" y="211" fill="#fef3c7" font-size="10.6">or check-in timer → repeat!</text>
 
-          <!-- Loop back arrow 6 -> 1 -->
-          <path d="M 111 148 L 111 114" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#loopArr)"/>
-          <rect x="110" y="254" width="460" height="24" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
-          <text x="340" y="270" fill="#1e40af" font-size="11" font-weight="700" text-anchor="middle">💡 Personality comes from weights — e.g. cautious officers weight Risk higher!</text>
+          <path d="M 111 142 L 111 108" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="5 3" marker-end="url(#lLoop)"/>
+
+          <rect x="24" y="246" width="632" height="24" rx="12" fill="#eff6ff" stroke="#bfdbfe"/>
+          <text x="340" y="262" fill="#1e40af" font-size="10.8" font-weight="700" text-anchor="middle">💡 Personality still comes from weights — e.g. bold commanders weight Coverage, cautious ones weight Reserve &amp; Risk!</text>
         </svg>
       </div>
     </div>
   </div>
 
   <div class="page-footer">
-    <span><strong>Dot Lab</strong> — How Each Brain Works</span>
-    <span>Page 6 of 11</span>
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
+    <span>Page 5 of 12</span>
   </div>
 </section>
 
-<!-- ==================== PAGE 7: WORKED EXAMPLE & PLANNING AHEAD ==================== -->
+<!-- ==================== PAGE 6: WORKED EXAMPLE 1 (1 PLATOON, 2 BRIDGES) ==================== -->
 <section class="page">
   <div class="page-header">
     <div class="ph-left">
-      <span class="ph-num">04C</span>
-      <h2 class="ph-title"><span class="emoji">⭐</span> Worked Example (0:55) &amp; Planning Ahead</h2>
+      <span class="ph-num">05</span>
+      <h2 class="ph-title">Worked Example 1 — 1 Platoon Holding 2 Bridges</h2>
     </div>
-    <span class="ph-tag">Scoring in Action</span>
+    <span class="ph-tag">Generated Splits in Action</span>
   </div>
 
   <div class="content">
     <div class="callout">
-      <strong>📍 Situation at 0:55:</strong> Squad A just spotted <strong>1 enemy squad</strong> defending the North Bridge. There is open field down the center, and dense woods on the left flank. The officer scores 4 options:
+      <strong>📋 Mission From Company:</strong> Hold <strong>North Bridge (⭐ High Priority)</strong> + Hold <strong>South Bridge (Normal)</strong>. <strong>Purpose:</strong> <em>"Keep Red from crossing the river."</em> Available units: <strong>3 Squads (A, B, C)</strong>. Known enemy: ~1–2 squads probing north, south quiet so far.
     </div>
 
-    <!-- Worked Example Table -->
+    <!-- 4 Mini-Map Split Diagrams -->
+    <div class="four-col">
+      <div class="diagram-box" style="padding:6px;">
+        <svg viewBox="0 0 140 88" width="100%" height="80" xmlns="http://www.w3.org/2000/svg">
+          <rect width="140" height="88" rx="6" fill="#0f172a"/>
+          <rect x="86" y="0" width="14" height="88" fill="#1d4ed8" opacity="0.65"/>
+          <rect x="80" y="14" width="26" height="13" rx="3" fill="#b45309" stroke="#facc15"/>
+          <rect x="80" y="61" width="26" height="13" rx="3" fill="#78350f"/>
+          <circle cx="62" cy="17" r="5" fill="#3b82f6" stroke="#fff"/><circle cx="62" cy="30" r="5" fill="#3b82f6" stroke="#fff"/>
+          <circle cx="62" cy="67" r="5" fill="#3b82f6" stroke="#fff"/>
+          <text x="14" y="24" fill="#93c5fd" font-size="9" font-weight="700">A+B</text>
+          <text x="14" y="70" fill="#93c5fd" font-size="9" font-weight="700">C</text>
+        </svg>
+        <div style="font-size:10.2px; font-weight:800; color:#0f172a; margin-top:4px;">(a) 2 North + 1 South</div>
+        <div style="font-size:9.3px; color:#475569;">Score: 0.72</div>
+      </div>
+
+      <div class="diagram-box" style="padding:6px; border:2px solid #10b981; background:#ecfdf5;">
+        <svg viewBox="0 0 140 88" width="100%" height="80" xmlns="http://www.w3.org/2000/svg">
+          <rect width="140" height="88" rx="6" fill="#0f172a"/>
+          <rect x="86" y="0" width="14" height="88" fill="#1d4ed8" opacity="0.65"/>
+          <rect x="80" y="14" width="26" height="13" rx="3" fill="#b45309" stroke="#facc15"/>
+          <rect x="80" y="61" width="26" height="13" rx="3" fill="#78350f"/>
+          <line x1="36" y1="44" x2="62" y2="21" stroke="#facc15" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <line x1="36" y1="44" x2="62" y2="67" stroke="#facc15" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <circle cx="62" cy="21" r="5" fill="#3b82f6" stroke="#fff"/>
+          <circle cx="62" cy="67" r="5" fill="#3b82f6" stroke="#fff"/>
+          <circle cx="34" cy="44" r="6" fill="#10b981" stroke="#fff"/>
+          <text x="12" y="47" fill="#6ee7b7" font-size="8.5" font-weight="800">RES</text>
+        </svg>
+        <div style="font-size:10.2px; font-weight:800; color:#047857; margin-top:4px;">(b) 1+1 + Reserve ✅</div>
+        <div style="font-size:9.3px; color:#065f46; font-weight:800;">Winner: 0.80</div>
+      </div>
+
+      <div class="diagram-box" style="padding:6px;">
+        <svg viewBox="0 0 140 88" width="100%" height="80" xmlns="http://www.w3.org/2000/svg">
+          <rect width="140" height="88" rx="6" fill="#0f172a"/>
+          <rect x="86" y="0" width="14" height="88" fill="#1d4ed8" opacity="0.65"/>
+          <rect x="80" y="14" width="26" height="13" rx="3" fill="#b45309" stroke="#facc15"/>
+          <rect x="80" y="61" width="26" height="13" rx="3" fill="#78350f"/>
+          <circle cx="62" cy="14" r="4.5" fill="#3b82f6" stroke="#fff"/>
+          <circle cx="62" cy="25" r="4.5" fill="#3b82f6" stroke="#fff"/>
+          <circle cx="48" cy="20" r="4.5" fill="#3b82f6" stroke="#fff"/>
+          <circle cx="64" cy="67" r="4" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="2 2"/>
+          <text x="14" y="70" fill="#94a3b8" font-size="8.5">Scout only</text>
+        </svg>
+        <div style="font-size:10.2px; font-weight:800; color:#0f172a; margin-top:4px;">(c) 3 North + Scout</div>
+        <div style="font-size:9.3px; color:#475569;">Score: 0.66</div>
+      </div>
+
+      <div class="diagram-box" style="padding:6px;">
+        <svg viewBox="0 0 140 88" width="100%" height="80" xmlns="http://www.w3.org/2000/svg">
+          <rect width="140" height="88" rx="6" fill="#0f172a"/>
+          <rect x="86" y="0" width="14" height="88" fill="#1d4ed8" opacity="0.65"/>
+          <rect x="80" y="14" width="26" height="13" rx="3" fill="#b45309" stroke="#facc15"/>
+          <rect x="80" y="61" width="26" height="13" rx="3" fill="#78350f"/>
+          <circle cx="62" cy="21" r="5" fill="#3b82f6" stroke="#fff"/>
+          <circle cx="62" cy="61" r="5" fill="#3b82f6" stroke="#fff"/>
+          <circle cx="62" cy="74" r="5" fill="#3b82f6" stroke="#fff"/>
+          <text x="14" y="24" fill="#fca5a5" font-size="8.5" font-weight="700">Thin!</text>
+        </svg>
+        <div style="font-size:10.2px; font-weight:800; color:#991b1b; margin-top:4px;">(d) 2 South + 1 North</div>
+        <div style="font-size:9.3px; color:#b91c1c;">Score: 0.51</div>
+      </div>
+    </div>
+
+    <!-- Arithmetically Exact Score Table -->
     <div>
+      <div class="section-label"><span class="emoji">🧮</span> Illustrative Score Table (Weights Sum to 100% — Exact Math)</div>
       <table class="clean-table">
         <thead>
           <tr>
-            <th style="width: 24%;">Option</th>
-            <th class="center">💪 Cap.</th>
-            <th class="center">🌲 Terrain</th>
-            <th class="center">🏁 Goal ★</th>
-            <th class="center">📐 Form.</th>
-            <th class="center">⚠️ Risk (1=safe) ★</th>
-            <th class="center" style="width: 15%;">Total*</th>
+            <th style="width: 24%;">Generated Split</th>
+            <th class="center">💪 Cov.<br>(25%)</th>
+            <th class="center">⭐ Prio.<br>(20%)</th>
+            <th class="center">🤝 Conc.<br>(15%)</th>
+            <th class="center">🪑 Res.<br>(15%)</th>
+            <th class="center">🌲 Terr.<br>(10%)</th>
+            <th class="center">⚠️ Risk<br>(15%)</th>
+            <th class="center" style="width: 11%;">Total*</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>Advance center</strong></td>
-            <td class="center">0.8</td>
-            <td class="center">0.2</td>
-            <td class="center">0.9</td>
-            <td class="center">0.7</td>
-            <td class="center">0.3</td>
-            <td class="center"><strong>0.57</strong></td>
+            <td><strong>(a) 2 North + 1 South</strong></td>
+            <td class="center">0.85</td>
+            <td class="center">0.90</td>
+            <td class="center">0.70</td>
+            <td class="center">0.30</td>
+            <td class="center">0.80</td>
+            <td class="center">0.65</td>
+            <td class="center"><strong>0.72</strong></td>
           </tr>
           <tr class="winner">
-            <td><strong>Flank left <span class="emoji">✅</span></strong></td>
-            <td class="center">0.8</td>
-            <td class="center">0.9</td>
-            <td class="center">0.8</td>
-            <td class="center">0.6</td>
-            <td class="center">0.7</td>
-            <td class="center"><strong>0.78 <span class="emoji">✅</span></strong></td>
+            <td><strong>(b) 1+1 + Reserve <span class="emoji">✅</span></strong></td>
+            <td class="center">0.75</td>
+            <td class="center">0.80</td>
+            <td class="center">0.75</td>
+            <td class="center">0.95</td>
+            <td class="center">0.85</td>
+            <td class="center">0.75</td>
+            <td class="center"><strong>0.80 <span class="emoji">✅</span></strong></td>
           </tr>
           <tr>
-            <td><strong>Hold</strong></td>
-            <td class="center">0.9</td>
-            <td class="center">0.7</td>
-            <td class="center">0.2</td>
-            <td class="center">0.9</td>
-            <td class="center">0.8</td>
-            <td class="center"><strong>0.60</strong></td>
+            <td><strong>(c) 3 North + Scout South</strong></td>
+            <td class="center">0.60</td>
+            <td class="center">0.95</td>
+            <td class="center">0.90</td>
+            <td class="center">0.40</td>
+            <td class="center">0.75</td>
+            <td class="center">0.35</td>
+            <td class="center"><strong>0.66</strong></td>
           </tr>
-          <tr>
-            <td><strong>Fall back</strong></td>
-            <td class="center">1.0</td>
-            <td class="center">0.6</td>
-            <td class="center">0.0</td>
-            <td class="center">0.8</td>
-            <td class="center">0.9</td>
-            <td class="center"><strong>0.52</strong></td>
+          <tr class="weak">
+            <td><strong>(d) 2 South + 1 North</strong></td>
+            <td class="center">0.55</td>
+            <td class="center">0.35</td>
+            <td class="center">0.70</td>
+            <td class="center">0.30</td>
+            <td class="center">0.75</td>
+            <td class="center">0.50</td>
+            <td class="center"><strong>0.51</strong></td>
           </tr>
         </tbody>
       </table>
-      <div style="font-size: 10.5px; color: #64748b; margin-top: 5px;">
-        * <em>Illustrative weighted totals.</em> <strong>★ Goal and Risk carry the highest weights</strong> (example weights: Goal 30%, Risk 30%, Terrain 20%, Capability 10%, Formation 10%).
+      <div style="font-size: 10px; color: #64748b; margin-top: 4px;">
+        * <em>Illustrative numbers</em> (Commitment bonus = 0 on initial split; adds +0.08 to active split on later re-scores). Check (b): 0.75×0.25 + 0.80×0.20 + 0.75×0.15 + 0.95×0.15 + 0.85×0.10 + 0.75×0.15 = <strong>0.80</strong> exact.
       </div>
     </div>
 
-    <!-- Winner Action Bar -->
-    <div class="callout green" style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
-      <div>
-        <strong>🏆 Winner: Flank Left (0.78)</strong> — Safe cover through woods + strong progress toward the bridge.
+    <!-- Why (b) Wins & When (a) Would Win -->
+    <div class="two-col">
+      <div class="callout green">
+        <strong>🏆 Why (b) Wins Right Now:</strong> Both bridges are held, AND Squad C sits at the central crossroads (18s from North, 20s from South). Whichever bridge Red hits harder, C reinforces in time!
       </div>
-      <div style="display:flex; gap:6px; flex-shrink:0;">
-        <span class="badge blue">A: 💥 Suppress</span>
-        <span class="badge green">B: 🔄 Flank</span>
-        <span class="badge slate">C: 🪑 Reserve</span>
+      <div class="callout gold">
+        <strong>🔄 What If Red Masses 3 Squads North?</strong> Next re-score, North threat spikes → Coverage &amp; Risk favor <strong>(a) 2 North + 1 South</strong>, and Squad C automatically rushes north.
       </div>
-    </div>
-
-    <!-- Planning Ahead Section -->
-    <div>
-      <div class="section-label"><span class="emoji">🔮</span> Making Scoring Plan Ahead (3 Cheap Add-Ons)</div>
-      <div class="three-col">
-        <div class="card blue-top">
-          <div class="card-title"><span class="emoji">💨</span> Setup Bonus</div>
-          <div style="font-size:11.5px; color:#334155;">Give extra points to actions that <strong>unlock a great next move</strong> — e.g., popping smoke or suppressing now enables a safe assault next.</div>
-        </div>
-        <div class="card gold-top">
-          <div class="card-title"><span class="emoji">🔒</span> Commitment Bonus</div>
-          <div style="font-size:11.5px; color:#334155;">Reward sticking with the active plan so squads finish a flank instead of hesitating halfway through.</div>
-        </div>
-        <div class="card green-top">
-          <div class="card-title"><span class="emoji">🧠</span> Short Memory</div>
-          <div style="font-size:11.5px; color:#334155;">Remember context like <em>"we were mid-flank"</em> so the officer picks up smoothly after a quick firefight.</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Emergent Combo Diagram -->
-    <div class="diagram-box" style="padding: 10px 14px;">
-      <svg viewBox="0 0 680 96" width="100%" height="90" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="emArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-            <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
-          </marker>
-        </defs>
-        <text x="340" y="16" fill="#0f172a" font-size="11.5" font-weight="800" text-anchor="middle">✨ EMERGENT COMBOS — Scoring Creates Teamwork Naturally</text>
-
-        <rect x="14" y="28" width="185" height="58" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.8"/>
-        <text x="106" y="51" fill="#1d4ed8" font-size="12.5" font-weight="800" text-anchor="middle">1. 💥 Suppress</text>
-        <text x="106" y="70" fill="#334155" font-size="10.5" text-anchor="middle">Squad A pins the defender</text>
-
-        <line x1="202" y1="57" x2="238" y2="57" stroke="#10b981" stroke-width="3" marker-end="url(#emArr)"/>
-
-        <rect x="244" y="28" width="192" height="58" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
-        <text x="340" y="51" fill="#b45309" font-size="12.5" font-weight="800" text-anchor="middle">2. 📌 Enemy Pinned</text>
-        <text x="340" y="70" fill="#334155" font-size="10.5" text-anchor="middle">Risk drops sharply!</text>
-
-        <line x1="439" y1="57" x2="475" y2="57" stroke="#10b981" stroke-width="3" marker-end="url(#emArr)"/>
-
-        <rect x="481" y="28" width="185" height="58" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="1.8"/>
-        <text x="573" y="51" fill="#047857" font-size="12.5" font-weight="800" text-anchor="middle">3. ⚔️ Assault Wins!</text>
-        <text x="573" y="70" fill="#334155" font-size="10.5" text-anchor="middle">Assault now scores highest</text>
-      </svg>
-    </div>
-
-    <div class="callout dark">
-      <strong>🚀 Optional Later Upgrades:</strong> Add <strong>Scored Playbooks</strong> (multi-step plays like <em>Smoke → Suppress → Flank → Assault</em> with step checks), and later <strong>HTN</strong> (Hierarchical Task Networks) if Dot Lab grows to company or battalion command.
     </div>
   </div>
 
   <div class="page-footer">
-    <span><strong>Dot Lab</strong> — How Each Brain Works</span>
-    <span>Page 7 of 11</span>
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
+    <span>Page 6 of 12</span>
   </div>
 </section>
 
-<!-- ==================== PAGE 8: SQUAD BRAIN (FSM) & RADIO ==================== -->
+<!-- ==================== PAGE 7: WORKED EXAMPLE 2 (BATTALION & RECURSION) ==================== -->
 <section class="page">
-  <div class="page-header green-accent">
+  <div class="page-header gold-accent">
     <div class="ph-left">
-      <span class="ph-num">05–06</span>
-      <h2 class="ph-title"><span class="emoji">🔰</span> Squad Brain (FSM) &amp; <span class="emoji">📻</span> Orders / Reports</h2>
+      <span class="ph-num">06</span>
+      <h2 class="ph-title">Worked Example 2 — Battalion Commander &amp; Recursion</h2>
     </div>
-    <span class="ph-tag">Right-Now Combat &amp; Comms</span>
+    <span class="ph-tag">3 Companies • 3 Bridges</span>
   </div>
 
   <div class="content">
-    <!-- FSM Diagram -->
+    <div class="callout gold">
+      <strong>🏛️ Battalion Mission:</strong> <em>"Hold the river line (3 bridges)."</em> <strong>Purpose:</strong> <em>"Stop Red from establishing a bridgehead."</em> Units: <strong>3 Companies (Alpha, Bravo, Charlie)</strong>. Center bridge carries the main highway (⭐ High); North &amp; South are secondary crossings.
+    </div>
+
+    <!-- Battalion Score Table -->
     <div>
-      <div class="section-label"><span class="emoji">🔰</span> Section 5 — Squad Brain: 5-State Finite State Machine (FSM)</div>
+      <div class="section-label"><span class="emoji">⚖️</span> Battalion Generates &amp; Scores Company Splits (Illustrative, Exact Math)</div>
+      <table class="clean-table">
+        <thead>
+          <tr>
+            <th style="width: 30%;">Battalion Generated Split</th>
+            <th class="center">💪 Cov.<br>(25%)</th>
+            <th class="center">⭐ Prio.<br>(20%)</th>
+            <th class="center">🤝 Conc.<br>(15%)</th>
+            <th class="center">🪑 Res.<br>(15%)</th>
+            <th class="center">🌲 Terr.<br>(10%)</th>
+            <th class="center">⚠️ Risk<br>(15%)</th>
+            <th class="center" style="width: 10%;">Total*</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1 Co. per bridge (no reserve)</strong></td>
+            <td class="center">0.75</td>
+            <td class="center">0.70</td>
+            <td class="center">0.55</td>
+            <td class="center">0.25</td>
+            <td class="center">0.75</td>
+            <td class="center">0.60</td>
+            <td class="center"><strong>0.61</strong></td>
+          </tr>
+          <tr class="winner">
+            <td><strong>2 on Main + 1 watching N &amp; S <span class="emoji">✅</span></strong></td>
+            <td class="center">0.85</td>
+            <td class="center">0.95</td>
+            <td class="center">0.85</td>
+            <td class="center">0.75</td>
+            <td class="center">0.85</td>
+            <td class="center">0.75</td>
+            <td class="center"><strong>0.84 <span class="emoji">✅</span></strong></td>
+          </tr>
+          <tr>
+            <td><strong>All 3 on Main Bridge</strong></td>
+            <td class="center">0.55</td>
+            <td class="center">0.95</td>
+            <td class="center">0.95</td>
+            <td class="center">0.60</td>
+            <td class="center">0.80</td>
+            <td class="center">0.30</td>
+            <td class="center"><strong>0.69</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div style="font-size: 9.8px; color: #64748b; margin-top: 4px;">
+        * <em>Illustrative numbers.</em> Winner check: 0.85×0.25 + 0.95×0.20 + 0.85×0.15 + 0.75×0.15 + 0.85×0.10 + 0.75×0.15 = <strong>0.84</strong> exact. (One of the 2 companies on Main acts as Battalion Reserve ready to swing N or S.)
+      </div>
+    </div>
+
+    <!-- Recursive Cascade SVG -->
+    <div>
+      <div class="section-label"><span class="emoji">🪆</span> Recursion Diagram — Same Brain Runs All the Way Down</div>
       <div class="diagram-box" style="padding: 10px 12px;">
-        <svg viewBox="0 0 680 212" width="100%" height="202" xmlns="http://www.w3.org/2000/svg">
+        <svg viewBox="0 0 680 315" width="100%" height="300" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <marker id="fsmArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
-            </marker>
-            <marker id="fsmRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
-            </marker>
-            <marker id="fsmGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
-              <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+            <marker id="recB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
             </marker>
           </defs>
 
-          <!-- MOVE -->
-          <rect x="20" y="72" width="116" height="58" rx="12" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
-          <text x="78" y="98" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">🏃 Move</text>
-          <text x="78" y="116" fill="#dbeafe" font-size="10" text-anchor="middle">Advance to point</text>
+          <!-- Level 1: Battalion -->
+          <rect x="140" y="6" width="400" height="54" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="2.2"/>
+          <text x="340" y="27" fill="#fde68a" font-size="13" font-weight="800" text-anchor="middle">🏛️ BATTALION (Commander Brain)</text>
+          <text x="340" y="46" fill="#e2e8f0" font-size="10.5" text-anchor="middle">Winner: Alpha holds Main • Bravo Reserve • Charlie watches N &amp; S</text>
 
-          <!-- HOLD -->
-          <rect x="210" y="16" width="122" height="58" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
-          <text x="271" y="42" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">🛡️ Hold</text>
-          <text x="271" y="60" fill="#cbd5e1" font-size="10" text-anchor="middle">Take cover &amp; watch</text>
+          <!-- Arrows Battalion -> 3 Companies -->
+          <line x1="230" y1="62" x2="112" y2="92" stroke="#2563eb" stroke-width="2.2" marker-end="url(#recB)"/>
+          <line x1="340" y1="62" x2="340" y2="92" stroke="#2563eb" stroke-width="2.2" marker-end="url(#recB)"/>
+          <line x1="450" y1="62" x2="564" y2="92" stroke="#2563eb" stroke-width="2.2" marker-end="url(#recB)"/>
 
-          <!-- SUPPRESS -->
-          <rect x="210" y="136" width="122" height="58" rx="12" fill="#d97706" stroke="#b45309" stroke-width="2"/>
-          <text x="271" y="162" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">💥 Suppress</text>
-          <text x="271" y="180" fill="#fef3c7" font-size="10" text-anchor="middle">Pin spotted enemy</text>
+          <!-- Level 2: 3 Companies -->
+          <rect x="14" y="96" width="200" height="62" rx="9" fill="#1e293b" stroke="#60a5fa" stroke-width="1.8"/>
+          <text x="114" y="116" fill="#93c5fd" font-size="11.5" font-weight="800" text-anchor="middle">🎖️ Alpha Co. (Same Brain)</text>
+          <text x="114" y="133" fill="#ffffff" font-size="10" text-anchor="middle">Task: Hold Main Bridge ⭐</text>
+          <text x="114" y="148" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Splits 3 platoons on Main</text>
 
-          <!-- ASSAULT -->
-          <rect x="422" y="136" width="124" height="58" rx="12" fill="#059669" stroke="#047857" stroke-width="2"/>
-          <text x="484" y="162" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">⚔️ Assault</text>
-          <text x="484" y="180" fill="#d1fae5" font-size="10" text-anchor="middle">Charge &amp; clear</text>
+          <rect x="240" y="96" width="200" height="62" rx="9" fill="#1e293b" stroke="#facc15" stroke-width="1.8"/>
+          <text x="340" y="116" fill="#fde68a" font-size="11.5" font-weight="800" text-anchor="middle">🎖️ Bravo Co. (Same Brain)</text>
+          <text x="340" y="133" fill="#ffffff" font-size="10" text-anchor="middle">Task: Reserve behind Main 🪑</text>
+          <text x="340" y="148" fill="#cbd5e1" font-size="9.2" text-anchor="middle">Ready to reinforce any bridge</text>
 
-          <!-- FALL BACK -->
-          <rect x="536" y="16" width="126" height="58" rx="12" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
-          <text x="599" y="42" fill="#ffffff" font-size="13.5" font-weight="800" text-anchor="middle">↩️ Fall Back</text>
-          <text x="599" y="60" fill="#fee2e2" font-size="10" text-anchor="middle">Retreat to safety</text>
+          <rect x="466" y="96" width="200" height="62" rx="9" fill="#1e3a8a" stroke="#60a5fa" stroke-width="2.2"/>
+          <text x="566" y="116" fill="#ffffff" font-size="11.5" font-weight="800" text-anchor="middle">🎖️ Charlie Co. (Same Brain)</text>
+          <text x="566" y="133" fill="#fde68a" font-size="10" font-weight="700" text-anchor="middle">Tasks: Hold N. Br + S. Br</text>
+          <text x="566" y="148" fill="#dbeafe" font-size="9.2" text-anchor="middle">Purpose: Stop flank crossings</text>
 
-          <!-- Arrows -->
-          <!-- Move -> Hold -->
-          <path d="M 118 72 Q 155 40, 204 42" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#fsmArr)"/>
-          <text x="150" y="34" fill="#334155" font-size="9.5" font-weight="700" text-anchor="middle">Shot at / arrived</text>
+          <!-- Zoom into Charlie Co -> 3 Platoons -->
+          <line x1="510" y1="160" x2="352" y2="188" stroke="#2563eb" stroke-width="2" marker-end="url(#recB)"/>
+          <line x1="566" y1="160" x2="500" y2="188" stroke="#2563eb" stroke-width="2" marker-end="url(#recB)"/>
+          <line x1="620" y1="160" x2="622" y2="188" stroke="#2563eb" stroke-width="2" marker-end="url(#recB)"/>
 
-          <!-- Hold -> Move -->
-          <path d="M 208 62 Q 168 82, 141 88" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#fsmArr)"/>
-          <text x="180" y="98" fill="#475569" font-size="9.5" font-weight="700" text-anchor="middle">New task</text>
+          <rect x="276" y="192" width="144" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="348" y="211" fill="#1d4ed8" font-size="10.5" font-weight="800" text-anchor="middle">⭐ 1st Platoon</text>
+          <text x="348" y="227" fill="#1e3a8a" font-size="9.5" text-anchor="middle">Hold North Bridge</text>
 
-          <!-- Move -> Suppress -->
-          <path d="M 118 130 Q 155 162, 204 162" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#fsmArr)"/>
-          <text x="148" y="176" fill="#b45309" font-size="9.5" font-weight="700" text-anchor="middle">Enemy in sight</text>
+          <rect x="432" y="192" width="128" height="50" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.8"/>
+          <text x="496" y="211" fill="#b45309" font-size="10.5" font-weight="800" text-anchor="middle">⭐ 2nd Platoon</text>
+          <text x="496" y="227" fill="#78350f" font-size="9.5" text-anchor="middle">Co. Reserve 🪑</text>
 
-          <!-- Hold <-> Suppress -->
-          <line x1="271" y1="76" x2="271" y2="130" stroke="#475569" stroke-width="2.2" marker-end="url(#fsmArr)"/>
-          <text x="315" y="108" fill="#475569" font-size="9" font-weight="700">Fire order</text>
+          <rect x="572" y="192" width="96" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+          <text x="620" y="211" fill="#1d4ed8" font-size="10.5" font-weight="800" text-anchor="middle">⭐ 3rd Plt.</text>
+          <text x="620" y="227" fill="#1e3a8a" font-size="9.5" text-anchor="middle">Hold South Br.</text>
 
-          <!-- Suppress -> Assault -->
-          <line x1="334" y1="165" x2="416" y2="165" stroke="#059669" stroke-width="2.5" marker-end="url(#fsmGreen)"/>
-          <text x="375" y="156" fill="#047857" font-size="9.5" font-weight="800" text-anchor="middle">Target pinned</text>
+          <!-- Platoon -> Squads -->
+          <line x1="348" y1="244" x2="348" y2="266" stroke="#10b981" stroke-width="2" marker-end="url(#recB)"/>
+          <line x1="620" y1="244" x2="620" y2="266" stroke="#10b981" stroke-width="2" marker-end="url(#recB)"/>
 
-          <!-- Hold -> Fall Back -->
-          <line x1="334" y1="45" x2="530" y2="45" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#fsmRed)"/>
-          <text x="432" y="36" fill="#b91c1c" font-size="9.5" font-weight="700" text-anchor="middle">Heavy losses / morale broken</text>
+          <rect x="276" y="270" width="144" height="36" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+          <text x="348" y="292" fill="#065f46" font-size="10" font-weight="800" text-anchor="middle">🔰 Squads A, B, C (FSM)</text>
 
-          <!-- Assault -> Fall Back -->
-          <path d="M 520 134 Q 565 110, 588 79" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#fsmRed)"/>
-          <text x="604" y="114" fill="#b91c1c" font-size="9" font-weight="700" text-anchor="middle">Overwhelmed</text>
+          <rect x="540" y="270" width="128" height="36" rx="7" fill="#ecfdf5" stroke="#10b981" stroke-width="1.5"/>
+          <text x="604" y="292" fill="#065f46" font-size="10" font-weight="800" text-anchor="middle">🔰 Squads G, H, I (FSM)</text>
+
+          <!-- Left annotation box -->
+          <rect x="14" y="192" width="242" height="114" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+          <text x="28" y="214" fill="#0f172a" font-size="11" font-weight="800">🔁 Notice the Pattern:</text>
+          <text x="28" y="234" fill="#334155" font-size="10.2">• Battalion splits 3 Companies</text>
+          <text x="28" y="252" fill="#334155" font-size="10.2">• Charlie Co. splits 3 Platoons</text>
+          <text x="28" y="270" fill="#334155" font-size="10.2">• Each Platoon splits 3 Squads</text>
+          <text x="28" y="290" fill="#047857" font-size="10.2" font-weight="800">→ 1 codebase handles all 3 levels!</text>
         </svg>
       </div>
     </div>
+  </div>
 
-    <!-- Squad Looks At & Decides -->
-    <div class="two-col">
-      <div class="card green-top">
-        <div class="card-title"><span class="emoji">👀</span> What a Squad Looks At</div>
-        <ul class="icon-list">
-          <li><span class="li-ico emoji">📍</span><span>Its assigned task &amp; destination</span></li>
-          <li><span class="li-ico emoji">💥</span><span>Whether it is being shot at or pinned</span></li>
-          <li><span class="li-ico emoji">🧱</span><span>Nearest cover &amp; enemies in sight</span></li>
-          <li><span class="li-ico emoji">❤️</span><span>Losses, morale &amp; if the supported squad is in place</span></li>
-        </ul>
-      </div>
-      <div class="card blue-top">
-        <div class="card-title"><span class="emoji">⚡</span> Decides + Simple Example Rules</div>
-        <ul class="icon-list">
-          <li><span class="li-ico emoji">🎯</span><span>Pick target, move, take cover, fire, suppress, charge, or retreat</span></li>
-          <li><span class="li-ico emoji">📢</span><span>Decide when to send a radio report up</span></li>
-          <li><span class="li-ico emoji">➡️</span><span><strong>Rule:</strong> <em>"If shot at → take cover."</em></span></li>
-          <li><span class="li-ico emoji">➡️</span><span><strong>Rule:</strong> <em>"If target pinned &amp; I'm assault squad → charge!"</em></span></li>
-        </ul>
-      </div>
+  <div class="page-footer">
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
+    <span>Page 7 of 12</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 8: ADAPTING WITH PURPOSE & REPORT ROLLUP ==================== -->
+<section class="page">
+  <div class="page-header red-accent">
+    <div class="ph-left">
+      <span class="ph-num">07</span>
+      <h2 class="ph-title">Adapting With Purpose &amp; Summarized Reports</h2>
+    </div>
+    <span class="ph-tag">Worked Example 3 • Comms</span>
+  </div>
+
+  <div class="content">
+    <div class="callout red">
+      <strong>🔥 Crisis Scenario:</strong> Red hits the <strong>South Bridge</strong> hard and captures it! Because every order carried a <strong>PURPOSE</strong> (<em>"Stop the enemy from crossing the river"</em>), the platoon doesn't freeze or blindly charge back onto an open bridge — it adapts immediately.
     </div>
 
-    <!-- Section 6: Orders Down, Reports Up -->
+    <!-- 4-Step Adaptation Flow SVG -->
+    <div class="diagram-box" style="padding: 10px 12px;">
+      <svg viewBox="0 0 680 218" width="100%" height="206" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="adArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+          </marker>
+          <marker id="adB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+          </marker>
+        </defs>
+
+        <!-- Step 1 -->
+        <rect x="10" y="14" width="152" height="190" rx="10" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+        <text x="86" y="36" fill="#b91c1c" font-size="11.5" font-weight="800" text-anchor="middle">1. 🌉 Bridge Lost</text>
+        <text x="86" y="54" fill="#7f1d1d" font-size="9.8" text-anchor="middle">South Bridge falls to</text>
+        <text x="86" y="68" fill="#7f1d1d" font-size="9.8" text-anchor="middle">2 Red platoons.</text>
+        <rect x="22" y="84" width="128" height="44" rx="7" fill="#ffffff" stroke="#fca5a5"/>
+        <text x="86" y="102" fill="#991b1b" font-size="9.5" font-weight="800" text-anchor="middle">Squads report:</text>
+        <text x="86" y="118" fill="#b91c1c" font-size="10" font-weight="700" text-anchor="middle">❌ Lost • 💀 -5 • 🆘</text>
+        <text x="86" y="152" fill="#7f1d1d" font-size="9.3" text-anchor="middle">Old AI would stall.</text>
+        <text x="86" y="166" fill="#047857" font-size="9.3" font-weight="800" text-anchor="middle">v2 checks PURPOSE!</text>
+
+        <line x1="164" y1="108" x2="180" y2="108" stroke="#dc2626" stroke-width="2.5" marker-end="url(#adArr)"/>
+
+        <!-- Step 2 -->
+        <rect x="184" y="14" width="152" height="190" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="260" y="36" fill="#1d4ed8" font-size="11.5" font-weight="800" text-anchor="middle">2. 🧭 Local Adapt</text>
+        <text x="260" y="54" fill="#1e3a8a" font-size="9.8" text-anchor="middle">3rd Platoon remembers</text>
+        <text x="260" y="68" fill="#1e3a8a" font-size="9.8" font-weight="700" text-anchor="middle">Purpose: "Stop crossing"</text>
+        <rect x="196" y="84" width="128" height="58" rx="7" fill="#1e3a8a"/>
+        <text x="260" y="103" fill="#fde68a" font-size="9.8" font-weight="800" text-anchor="middle">New Generated Plan:</text>
+        <text x="260" y="119" fill="#ffffff" font-size="9.5" text-anchor="middle">Fall back to village walls</text>
+        <text x="260" y="133" fill="#dbeafe" font-size="9.5" text-anchor="middle">&amp; block road behind bridge!</text>
+        <text x="260" y="166" fill="#1e40af" font-size="9.3" font-weight="700" text-anchor="middle">Buys time without waiting</text>
+        <text x="260" y="180" fill="#1e40af" font-size="9.3" font-weight="700" text-anchor="middle">for Battalion orders.</text>
+
+        <line x1="338" y1="108" x2="354" y2="108" stroke="#2563eb" stroke-width="2.5" marker-end="url(#adB)"/>
+
+        <!-- Step 3 -->
+        <rect x="358" y="14" width="152" height="190" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+        <text x="434" y="36" fill="#b45309" font-size="11.5" font-weight="800" text-anchor="middle">3. 📻 Reports Roll Up</text>
+        <text x="434" y="56" fill="#78350f" font-size="9.5" font-weight="700" text-anchor="middle">3 Squads → 1 Plt. Summary</text>
+        <text x="434" y="74" fill="#92400e" font-size="9.2" text-anchor="middle">"South bridge lost, holding</text>
+        <text x="434" y="87" fill="#92400e" font-size="9.2" text-anchor="middle">village road, 60% strength"</text>
+        <text x="434" y="110" fill="#b45309" font-size="12" font-weight="800" text-anchor="middle">↓</text>
+        <text x="434" y="128" fill="#78350f" font-size="9.5" font-weight="700" text-anchor="middle">Charlie Co. → 1 Co. Summary</text>
+        <text x="434" y="146" fill="#92400e" font-size="9.2" text-anchor="middle">"South sector breached, 🆘</text>
+        <text x="434" y="159" fill="#92400e" font-size="9.2" text-anchor="middle">need reserve! Main quiet."</text>
+        <text x="434" y="184" fill="#b45309" font-size="9" font-weight="800" text-anchor="middle">⏳ Arrives after radio delay</text>
+
+        <line x1="512" y1="108" x2="528" y2="108" stroke="#2563eb" stroke-width="2.5" marker-end="url(#adB)"/>
+
+        <!-- Step 4 -->
+        <rect x="532" y="14" width="138" height="190" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+        <text x="601" y="36" fill="#047857" font-size="11.5" font-weight="800" text-anchor="middle">4. 🏛️ Bn. Re-Scores</text>
+        <text x="601" y="56" fill="#064e3b" font-size="9.6" text-anchor="middle">Report triggers instant</text>
+        <text x="601" y="70" fill="#064e3b" font-size="9.6" text-anchor="middle">Battalion re-score!</text>
+        <rect x="542" y="86" width="118" height="58" rx="7" fill="#065f46"/>
+        <text x="601" y="105" fill="#fde68a" font-size="9.6" font-weight="800" text-anchor="middle">New Winning Split:</text>
+        <text x="601" y="121" fill="#ffffff" font-size="9.3" text-anchor="middle">Commit Bravo Co. 🪑</text>
+        <text x="601" y="135" fill="#d1fae5" font-size="9.3" text-anchor="middle">south to seal breach!</text>
+        <text x="601" y="168" fill="#047857" font-size="9.3" font-weight="800" text-anchor="middle">Alpha holds Main;</text>
+        <text x="601" y="182" fill="#047857" font-size="9.3" font-weight="800" text-anchor="middle">breach contained!</text>
+      </svg>
+    </div>
+
+    <!-- Orders & Reports Icons -->
     <div>
-      <div class="section-label"><span class="emoji">📻</span> Section 6 — Orders Down (<span class="emoji">📜</span>), Reports Up (7 Icons)</div>
+      <div class="section-label"><span class="emoji">📻</span> Orders Down &amp; Reports Up — 8 Map Icons</div>
       <div class="report-grid">
+        <div class="report-pill order"><span class="rp-ico emoji">📜</span><span class="rp-lbl">Order</span></div>
         <div class="report-pill"><span class="rp-ico emoji">✅</span><span class="rp-lbl">Done</span></div>
         <div class="report-pill"><span class="rp-ico emoji">👁️</span><span class="rp-lbl">Contact</span></div>
         <div class="report-pill"><span class="rp-ico emoji">📌</span><span class="rp-lbl">Pinned</span></div>
         <div class="report-pill"><span class="rp-ico emoji">🆘</span><span class="rp-lbl">Help</span></div>
-        <div class="report-pill"><span class="rp-ico emoji">❌</span><span class="rp-lbl">Can't do it</span></div>
+        <div class="report-pill"><span class="rp-ico emoji">❌</span><span class="rp-lbl">Can't do</span></div>
         <div class="report-pill"><span class="rp-ico emoji">💀</span><span class="rp-lbl">Losses</span></div>
         <div class="report-pill"><span class="rp-ico emoji">❓</span><span class="rp-lbl">Ask perm.</span></div>
       </div>
     </div>
 
-    <div class="callout gold">
-      <strong>⏳ Realistic Radio Delay &amp; Triggers:</strong> Messages take a few seconds to travel up the chain — so the Captain always acts on <strong>slightly old info</strong>. Whenever a report arrives, it <strong>triggers the officer above to re-score</strong> immediately.
+    <!-- Summarization & Delay Cards -->
+    <div class="two-col">
+      <div class="card blue-top">
+        <div class="card-title"><span class="emoji">📦</span> Why Reports Get Summarized</div>
+        <ul class="icon-list">
+          <li><span class="li-ico emoji">🔇</span><span>Prevents spam: Battalion never hears 27 separate squad pings.</span></li>
+          <li><span class="li-ico emoji">📊</span><span>Each level rolls up <strong>1 clean summary</strong>: strength %, status, enemy sightings, and urgent flags (🆘 / ❌).</span></li>
+        </ul>
+      </div>
+      <div class="card gold-top">
+        <div class="card-title"><span class="emoji">⏳</span> Realistic Delay + Event Triggers</div>
+        <ul class="icon-list">
+          <li><span class="li-ico emoji">📡</span><span>Messages take a few seconds per hop, so higher ranks act on slightly older info.</span></li>
+          <li><span class="li-ico emoji">🔔</span><span>Any urgent report <strong>triggers the commander above to re-score</strong> immediately.</span></li>
+        </ul>
+      </div>
     </div>
   </div>
 
   <div class="page-footer">
-    <span><strong>Dot Lab</strong> — How Each Brain Works</span>
-    <span>Page 8 of 11</span>
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
+    <span>Page 8 of 12</span>
   </div>
 </section>
 
-<!-- ==================== PAGE 9: BATTLE WALKTHROUGH ==================== -->
+<!-- ==================== PAGE 9: SQUAD BRAIN (FSM) ==================== -->
+<section class="page">
+  <div class="page-header green-accent">
+    <div class="ph-left">
+      <span class="ph-num">08</span>
+      <h2 class="ph-title"><span class="emoji">🔰</span> Squad Brain — Finite State Machine (FSM)</h2>
+    </div>
+    <span class="ph-tag">The Layer That Moves &amp; Shoots</span>
+  </div>
+
+  <div class="content">
+    <div class="callout green">
+      <strong>🔰 Why Squads Keep FSM:</strong> Commanders think in task splits; Squads live in the <strong>right now</strong> — dodging bullets, diving behind walls, suppressing, and charging. A 5-state FSM is fast, crisp, and rock-solid.
+    </div>
+
+    <!-- FSM Diagram -->
+    <div class="diagram-box" style="padding: 12px 14px;">
+      <svg viewBox="0 0 680 232" width="100%" height="222" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="fArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+          </marker>
+          <marker id="fRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/>
+          </marker>
+          <marker id="fGrn" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+          </marker>
+        </defs>
+
+        <rect x="20" y="82" width="118" height="60" rx="12" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
+        <text x="79" y="109" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">🏃 Move</text>
+        <text x="79" y="127" fill="#dbeafe" font-size="10" text-anchor="middle">Advance to point</text>
+
+        <rect x="212" y="20" width="124" height="60" rx="12" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+        <text x="274" y="47" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">🛡️ Hold</text>
+        <text x="274" y="65" fill="#cbd5e1" font-size="10" text-anchor="middle">Take cover &amp; watch</text>
+
+        <rect x="212" y="150" width="124" height="60" rx="12" fill="#d97706" stroke="#b45309" stroke-width="2"/>
+        <text x="274" y="177" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">💥 Suppress</text>
+        <text x="274" y="195" fill="#fef3c7" font-size="10" text-anchor="middle">Pin spotted enemy</text>
+
+        <rect x="424" y="150" width="124" height="60" rx="12" fill="#059669" stroke="#047857" stroke-width="2"/>
+        <text x="486" y="177" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">⚔️ Assault</text>
+        <text x="486" y="195" fill="#d1fae5" font-size="10" text-anchor="middle">Charge &amp; clear</text>
+
+        <rect x="536" y="20" width="126" height="60" rx="12" fill="#dc2626" stroke="#991b1b" stroke-width="2"/>
+        <text x="599" y="47" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">↩️ Fall Back</text>
+        <text x="599" y="65" fill="#fee2e2" font-size="10" text-anchor="middle">Retreat to cover</text>
+
+        <!-- Arrows -->
+        <path d="M 118 82 Q 156 46, 206 48" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#fArr)"/>
+        <text x="150" y="38" fill="#334155" font-size="9.8" font-weight="700" text-anchor="middle">Shot at / arrived</text>
+
+        <path d="M 210 68 Q 168 90, 144 98" fill="none" stroke="#475569" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#fArr)"/>
+        <text x="182" y="108" fill="#475569" font-size="9.5" font-weight="700" text-anchor="middle">New task</text>
+
+        <path d="M 118 142 Q 156 178, 206 178" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#fArr)"/>
+        <text x="148" y="192" fill="#b45309" font-size="9.8" font-weight="700" text-anchor="middle">Enemy in sight</text>
+
+        <line x1="274" y1="82" x2="274" y2="144" stroke="#475569" stroke-width="2.2" marker-end="url(#fArr)"/>
+        <text x="318" y="118" fill="#475569" font-size="9.5" font-weight="700">Fire order</text>
+
+        <line x1="338" y1="180" x2="418" y2="180" stroke="#059669" stroke-width="2.6" marker-end="url(#fGrn)"/>
+        <text x="378" y="170" fill="#047857" font-size="9.8" font-weight="800" text-anchor="middle">Target pinned</text>
+
+        <line x1="338" y1="50" x2="530" y2="50" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#fRed)"/>
+        <text x="434" y="40" fill="#b91c1c" font-size="9.8" font-weight="700" text-anchor="middle">Heavy losses / morale broken</text>
+
+        <path d="M 522 148 Q 566 122, 588 86" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#fRed)"/>
+        <text x="606" y="124" fill="#b91c1c" font-size="9.5" font-weight="700" text-anchor="middle">Overwhelmed</text>
+      </svg>
+    </div>
+
+    <div class="two-col">
+      <div class="card green-top">
+        <div class="card-title"><span class="emoji">👀</span> What a Squad Looks At</div>
+        <ul class="icon-list">
+          <li><span class="li-ico emoji">📜</span><span><strong>Task + Purpose</strong> from its Platoon Commander (e.g., <em>"Hold bridge — stop crossing"</em>).</span></li>
+          <li><span class="li-ico emoji">💥</span><span>Incoming fire or pinned meter.</span></li>
+          <li><span class="li-ico emoji">🧱</span><span>Nearest cover (walls, woods, buildings) &amp; enemies in sight.</span></li>
+          <li><span class="li-ico emoji">❤️</span><span>Squad losses, morale, and whether a partner squad is in place.</span></li>
+        </ul>
+      </div>
+
+      <div class="card blue-top">
+        <div class="card-title"><span class="emoji">⚡</span> Simple Combat Rules</div>
+        <ul class="icon-list">
+          <li><span class="li-ico emoji">➡️</span><span><strong>If shot at in the open</strong> → dive to nearest cover (Hold).</span></li>
+          <li><span class="li-ico emoji">➡️</span><span><strong>If enemy spotted &amp; my role is Suppress</strong> → pour fire to pin.</span></li>
+          <li><span class="li-ico emoji">➡️</span><span><strong>If target pinned &amp; I'm Assault</strong> → charge and clear!</span></li>
+          <li><span class="li-ico emoji">➡️</span><span><strong>If bridge lost &amp; Purpose = stop crossing</strong> → fall back to village wall &amp; radio ❌ / 🆘.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout dark">
+      <strong>📐 Formations at Squad / Platoon Level:</strong> Platoon Commanders still pick <strong>Wedge 🔺</strong> (advance), <strong>Line ➖</strong> (assault), or <strong>Spread ⋯</strong> (screen) as part of how a squad executes its assigned task.
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
+    <span>Page 9 of 12</span>
+  </div>
+</section>
+
+<!-- ==================== PAGE 10: UPDATED BATTLE WALKTHROUGH ==================== -->
 <section class="page">
   <div class="page-header red-accent">
     <div class="ph-left">
-      <span class="ph-num">07</span>
-      <h2 class="ph-title">Example Battle Walkthrough — "Take the Bridge"</h2>
+      <span class="ph-num">09</span>
+      <h2 class="ph-title">Battle Walkthrough — "Hold the River Line" (3 Bridges)</h2>
     </div>
-    <span class="ph-tag">0:00 to 2:20+ Timeline</span>
+    <span class="ph-tag">Full Scalable Stack in Action</span>
   </div>
 
   <div class="content">
     <!-- 3-Phase Mini Map Strip -->
     <div class="three-col">
-      <div class="diagram-box" style="padding:7px 8px;">
-        <svg viewBox="0 0 200 72" width="100%" height="66" xmlns="http://www.w3.org/2000/svg">
-          <rect width="200" height="72" rx="6" fill="#0f172a"/>
-          <rect x="120" y="0" width="16" height="72" fill="#1d4ed8" opacity="0.7"/>
-          <rect x="115" y="26" width="26" height="16" rx="3" fill="#b45309"/>
-          <ellipse cx="78" cy="18" rx="30" ry="12" fill="#15803d" opacity="0.75"/>
-          <circle cx="48" cy="36" r="5" fill="#3b82f6"/>
-          <circle cx="28" cy="24" r="5" fill="#3b82f6"/>
-          <circle cx="28" cy="48" r="5" fill="#3b82f6"/>
-          <line x1="56" y1="36" x2="105" y2="34" stroke="#60a5fa" stroke-width="2" stroke-dasharray="4 3"/>
-          <circle cx="152" cy="34" r="5" fill="#ef4444"/>
+      <div class="diagram-box" style="padding:6px 8px;">
+        <svg viewBox="0 0 200 66" width="100%" height="60" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="66" rx="6" fill="#0f172a"/>
+          <rect x="112" y="0" width="14" height="66" fill="#1d4ed8" opacity="0.65"/>
+          <rect x="107" y="6" width="24" height="10" rx="2" fill="#92400e"/>
+          <rect x="107" y="28" width="24" height="10" rx="2" fill="#b45309" stroke="#facc15"/>
+          <rect x="107" y="50" width="24" height="10" rx="2" fill="#92400e"/>
+          <circle cx="90" cy="33" r="5" fill="#3b82f6"/>
+          <circle cx="64" cy="33" r="5" fill="#facc15"/>
+          <circle cx="90" cy="11" r="4" fill="#60a5fa"/>
+          <circle cx="90" cy="55" r="4" fill="#60a5fa"/>
         </svg>
-        <div style="font-size:10.5px; font-weight:800; color:#1d4ed8; margin-top:4px;">Phase 1 (0:00–0:50): Advance</div>
+        <div style="font-size:10px; font-weight:800; color:#1d4ed8; margin-top:3px;">Phase 1 (0:00–0:45): Deploy Splits</div>
       </div>
 
-      <div class="diagram-box" style="padding:7px 8px;">
-        <svg viewBox="0 0 200 72" width="100%" height="66" xmlns="http://www.w3.org/2000/svg">
-          <rect width="200" height="72" rx="6" fill="#0f172a"/>
-          <rect x="120" y="0" width="16" height="72" fill="#1d4ed8" opacity="0.7"/>
-          <rect x="115" y="26" width="26" height="16" rx="3" fill="#b45309"/>
-          <ellipse cx="78" cy="18" rx="30" ry="12" fill="#15803d" opacity="0.75"/>
-          <circle cx="72" cy="48" r="5" fill="#3b82f6"/>
-          <line x1="79" y1="46" x2="144" y2="35" stroke="#facc15" stroke-width="2" stroke-dasharray="4 2"/>
-          <circle cx="88" cy="16" r="5" fill="#3b82f6"/>
-          <path d="M 94 16 Q 130 6, 148 26" fill="none" stroke="#60a5fa" stroke-width="2.2"/>
-          <circle cx="34" cy="52" r="5" fill="#2563eb"/>
-          <circle cx="152" cy="34" r="5" fill="#ef4444"/>
+      <div class="diagram-box" style="padding:6px 8px;">
+        <svg viewBox="0 0 200 66" width="100%" height="60" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="66" rx="6" fill="#0f172a"/>
+          <rect x="112" y="0" width="14" height="66" fill="#1d4ed8" opacity="0.65"/>
+          <rect x="107" y="6" width="24" height="10" rx="2" fill="#92400e"/>
+          <rect x="107" y="28" width="24" height="10" rx="2" fill="#b45309" stroke="#facc15"/>
+          <rect x="107" y="50" width="24" height="10" rx="2" fill="#dc2626"/>
+          <circle cx="90" cy="33" r="5" fill="#3b82f6"/>
+          <circle cx="64" cy="33" r="5" fill="#facc15"/>
+          <circle cx="72" cy="55" r="4.5" fill="#60a5fa"/>
+          <circle cx="144" cy="55" r="5" fill="#ef4444"/>
+          <circle cx="158" cy="50" r="5" fill="#ef4444"/>
+          <line x1="138" y1="55" x2="108" y2="55" stroke="#f87171" stroke-width="2" stroke-dasharray="3 2"/>
         </svg>
-        <div style="font-size:10.5px; font-weight:800; color:#b45309; margin-top:4px;">Phase 2 (0:55–1:50): Fix &amp; Flank</div>
+        <div style="font-size:10px; font-weight:800; color:#b91c1c; margin-top:3px;">Phase 2 (1:10–1:40): South Breach</div>
       </div>
 
-      <div class="diagram-box" style="padding:7px 8px;">
-        <svg viewBox="0 0 200 72" width="100%" height="66" xmlns="http://www.w3.org/2000/svg">
-          <rect width="200" height="72" rx="6" fill="#0f172a"/>
-          <rect x="120" y="0" width="16" height="72" fill="#1d4ed8" opacity="0.7"/>
-          <rect x="115" y="26" width="26" height="16" rx="3" fill="#059669"/>
-          <circle cx="106" cy="22" r="5" fill="#3b82f6"/>
-          <circle cx="106" cy="52" r="5" fill="#3b82f6"/>
-          <circle cx="144" cy="34" r="5" fill="#3b82f6"/>
-          <circle cx="182" cy="20" r="5" fill="#ef4444"/>
-          <circle cx="182" cy="48" r="5" fill="#ef4444"/>
-          <line x1="175" y1="24" x2="155" y2="31" stroke="#f87171" stroke-width="2" stroke-dasharray="3 2"/>
-          <line x1="175" y1="45" x2="155" y2="38" stroke="#f87171" stroke-width="2" stroke-dasharray="3 2"/>
+      <div class="diagram-box" style="padding:6px 8px;">
+        <svg viewBox="0 0 200 66" width="100%" height="60" xmlns="http://www.w3.org/2000/svg">
+          <rect width="200" height="66" rx="6" fill="#0f172a"/>
+          <rect x="112" y="0" width="14" height="66" fill="#1d4ed8" opacity="0.65"/>
+          <rect x="107" y="6" width="24" height="10" rx="2" fill="#92400e"/>
+          <rect x="107" y="28" width="24" height="10" rx="2" fill="#b45309" stroke="#facc15"/>
+          <rect x="107" y="50" width="24" height="10" rx="2" fill="#dc2626"/>
+          <circle cx="90" cy="33" r="5" fill="#3b82f6"/>
+          <path d="M 64 33 Q 68 48, 84 54" fill="none" stroke="#facc15" stroke-width="2.5"/>
+          <circle cx="88" cy="55" r="5.5" fill="#10b981" stroke="#fff"/>
+          <circle cx="136" cy="55" r="5" fill="#ef4444"/>
         </svg>
-        <div style="font-size:10.5px; font-weight:800; color:#047857; margin-top:4px;">Phase 3 (2:10+): Hold vs Counter</div>
+        <div style="font-size:10px; font-weight:800; color:#047857; margin-top:3px;">Phase 3 (1:55+): Reserve Seals Line</div>
       </div>
     </div>
 
-    <!-- Step-by-Step Timeline -->
+    <!-- Timeline -->
     <div class="timeline">
       <div class="tl-row">
         <div class="tl-time gold">0:00</div>
-        <div class="tl-dot gold emoji">🎖️</div>
-        <div class="tl-card gold"><strong>Blue Captain</strong> picks <strong>North Bridge</strong> — closest objective with woods cover on approach.</div>
+        <div class="tl-dot gold emoji">🏛️</div>
+        <div class="tl-card gold"><strong>Blue Battalion</strong> scores company splits → <strong>Alpha</strong> holds Main Bridge ⭐, <strong>Bravo</strong> central reserve 🪑, <strong>Charlie</strong> watches North &amp; South. Sends <strong>Task + Purpose</strong> (<em>"Stop Red crossing"</em>).</div>
       </div>
 
       <div class="tl-row">
-        <div class="tl-time">0:05</div>
+        <div class="tl-time">0:08</div>
+        <div class="tl-dot emoji">🎖️</div>
+        <div class="tl-card"><strong>Charlie Company</strong> runs the same brain for its 2 bridges → <strong>1st Plt.</strong> North, <strong>3rd Plt.</strong> South, <strong>2nd Plt.</strong> reserve at the crossroads.</div>
+      </div>
+
+      <div class="tl-row">
+        <div class="tl-time">0:15</div>
         <div class="tl-dot emoji">⭐</div>
-        <div class="tl-card"><strong>Platoon Officer</strong> orders <em>"Advance carefully"</em> — <strong>Squad A</strong> scouts ahead; <strong>B &amp; C</strong> follow in a <strong>Wedge</strong>.</div>
+        <div class="tl-card"><strong>3rd Platoon</strong> splits its 3 squads at South Bridge (2 on walls, 1 reserve in woods). Squads enter <strong>Hold 🛡️</strong>.</div>
       </div>
 
       <div class="tl-row">
-        <div class="tl-time">0:50</div>
-        <div class="tl-dot emoji">🔰</div>
-        <div class="tl-card"><strong>Squad A</strong> spots defenders and radios up: <span class="badge blue">👁️ Contact — 1 enemy squad</span> at the bridge.</div>
+        <div class="tl-time red">1:10</div>
+        <div class="tl-dot red emoji">👁️</div>
+        <div class="tl-card red"><strong>Red feints Main, pushes South!</strong> 3rd Platoon's squads radio <span class="badge red">👁️ Heavy contact</span> and <span class="badge gold">📌 Pinned</span>.</div>
       </div>
 
       <div class="tl-row">
-        <div class="tl-time gold">0:55</div>
-        <div class="tl-dot gold emoji">⭐</div>
-        <div class="tl-card gold"><strong>Officer re-scores</strong> → <strong>"Fix &amp; Flank"</strong> wins (0.78): <strong>A</strong> 💥 suppresses, <strong>B</strong> 🔄 flanks via woods, <strong>C</strong> 🪑 reserve.</div>
+        <div class="tl-time red">1:30</div>
+        <div class="tl-dot red emoji">❌</div>
+        <div class="tl-card red"><strong>South Bridge falls!</strong> Remembering <strong>Purpose</strong>, 3rd Platoon falls back to the village walls behind the bridge to block the road — and sends 1 summary: <span class="badge red">❌ Bridge lost • 💀 -5 • 🆘 Help</span>.</div>
       </div>
 
       <div class="tl-row">
-        <div class="tl-time">1:30</div>
-        <div class="tl-dot emoji">📌</div>
-        <div class="tl-card"><strong>Squad A</strong> reports <span class="badge gold">📌 Pinned / holding</span>. Squad B is almost in place, so the officer <strong>keeps the plan</strong> (🔒 commitment bonus).</div>
+        <div class="tl-time">1:38</div>
+        <div class="tl-dot emoji">🎖️</div>
+        <div class="tl-card"><strong>Charlie Company</strong> commits <strong>2nd Platoon</strong> south immediately and rolls 1 summary up to Battalion.</div>
       </div>
 
       <div class="tl-row">
-        <div class="tl-time green">1:50</div>
-        <div class="tl-dot green emoji">⚔️</div>
-        <div class="tl-card green"><strong>Squad B</strong> radios <span class="badge green">✅ In position</span> → <strong>B assaults</strong> from the flank while <strong>A</strong> keeps the enemy pinned!</div>
+        <div class="tl-time gold">1:48</div>
+        <div class="tl-dot gold emoji">🏛️</div>
+        <div class="tl-card gold"><strong>Blue Battalion re-scores</strong> (after radio delay) → Coverage &amp; Risk shift south! Orders <strong>Bravo Company 🪑</strong> to counter-push South Bridge while Alpha holds Main.</div>
       </div>
 
       <div class="tl-row">
-        <div class="tl-time green">2:10</div>
-        <div class="tl-dot green emoji">🏁</div>
-        <div class="tl-card green"><strong>Bridge cleared!</strong> Platoon radios up: <span class="badge red">💀 Lost 4</span> and <span class="badge green">✅ North Bridge taken</span>.</div>
-      </div>
-
-      <div class="tl-row">
-        <div class="tl-time gold">2:15</div>
-        <div class="tl-dot gold emoji">🎖️</div>
-        <div class="tl-card gold"><strong>Blue Captain re-scores</strong> → switches mission to <strong>"Hold North Bridge"</strong>. <strong>A &amp; C</strong> set 👁️ overwatch; <strong>B</strong> digs in.</div>
-      </div>
-
-      <div class="tl-row">
-        <div class="tl-time red">2:20+</div>
-        <div class="tl-dot red emoji">🔴</div>
-        <div class="tl-card red"><strong>Red Captain</strong> receives the delayed report that North Bridge fell — and launches a <strong>counterattack!</strong></div>
+        <div class="tl-time green">2:15</div>
+        <div class="tl-dot green emoji">✅</div>
+        <div class="tl-card green"><strong>Breach sealed!</strong> Bravo + Charlie pin Red at the south bank; Red Battalion hears the push stalled and re-scores its next move.</div>
       </div>
     </div>
 
-    <div class="callout dark" style="margin-top: 4px;">
-      <strong>🎯 Notice the Chain of Command in Action:</strong> Nobody micromanaged anyone. The Captain picked <strong>WHERE</strong> (North Bridge), the Officer picked <strong>HOW</strong> (Fix &amp; Flank), and Squads handled <strong>RIGHT NOW</strong> (suppress, flank, assault).
+    <div class="callout dark">
+      <strong>✨ Zero Scripted Events:</strong> That entire multi-bridge battle emerges naturally from <strong>one Commander brain</strong> stacked 3 levels deep, passing Task + Purpose down and summarized reports up.
     </div>
   </div>
 
   <div class="page-footer">
-    <span><strong>Dot Lab</strong> — How Each Brain Works</span>
-    <span>Page 9 of 11</span>
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
+    <span>Page 10 of 12</span>
   </div>
 </section>
 
-<!-- ==================== PAGE 10: WHY IT'S CHEAP & LOOKS SMART ==================== -->
+<!-- ==================== PAGE 11: WHY IT'S CHEAP & LOOKS SMART ==================== -->
 <section class="page">
   <div class="page-header gold-accent">
     <div class="ph-left">
-      <span class="ph-num">08</span>
+      <span class="ph-num">10</span>
       <h2 class="ph-title">Why It's Cheap — And How to Make It LOOK Smart</h2>
     </div>
     <span class="ph-tag">Performance &amp; Game Feel</span>
   </div>
 
   <div class="content">
-    <div class="callout dark" style="font-size: 13.5px;">
-      <strong>⚡ Zero Expensive AI:</strong> Dot Lab brains run on <strong>simple math</strong> — not ChatGPT-style LLMs. One full officer decision is just a few dozen multiplications and finishes in <strong>less than 1 millisecond (&lt; 1 ms)</strong>.
+    <div class="callout dark" style="font-size: 13px;">
+      <strong>⚡ Scales Without Heavy AI:</strong> Still pure simple math (no LLM calls). Even with a full Battalion, every commander only evaluates <strong>2–4 direct units × a few tasks</strong> (pruned to top splits) — under <strong>1 millisecond (&lt; 1 ms)</strong> per decision.
     </div>
 
-    <!-- 4 Ways to Keep It Cheap -->
+    <!-- 4 CPU Tricks -->
     <div>
-      <div class="section-label"><span class="emoji">🚀</span> 4 Tricks That Keep CPU Cost Tiny</div>
+      <div class="section-label"><span class="emoji">🚀</span> 4 Tricks That Keep Compute Tiny at Any Scale</div>
       <div class="two-col">
         <div class="card blue-top">
           <div class="card-title"><span class="emoji">🔔</span> Think on News, Not Every Frame</div>
-          <div style="font-size:12px; color:#334155;">Officers don't re-score 60 times a second. They only think when a <strong>report arrives</strong> or a periodic check-in timer ticks.</div>
+          <div style="font-size:11.6px; color:#334155;">Commanders only re-score when a <strong>rolled-up report arrives</strong> or a check-in timer ticks — never 60 times a second.</div>
         </div>
         <div class="card green-top">
-          <div class="card-title"><span class="emoji">⏱️</span> Stagger Thinking</div>
-          <div style="font-size:12px; color:#334155;">Blue and Red officers take turns on different frames so the game never spikes, even with many platoons.</div>
+          <div class="card-title"><span class="emoji">✂️</span> Summarize &amp; Prune Splits</div>
+          <div style="font-size:11.6px; color:#334155;">Battalion sees 3 company strength numbers, not 100 dots. Skip obviously broken splits before scoring.</div>
         </div>
         <div class="card gold-top">
-          <div class="card-title"><span class="emoji">🗺️</span> Pre-Made Map Info</div>
-          <div style="font-size:12px; color:#334155;">Cover spots, high ground, and open danger zones are baked once when the seed generates — instant lookup during battle.</div>
+          <div class="card-title"><span class="emoji">🗺️</span> Pre-Built Key-Terrain Graph</div>
+          <div style="font-size:11.6px; color:#334155;">Bridges, cover spots, hills, and route travel times are baked once per map seed — instant lookup during combat.</div>
         </div>
         <div class="card navy-top">
-          <div class="card-title"><span class="emoji">🔍</span> Coarser Detail Higher Up</div>
-          <div style="font-size:12px; color:#334155;">Squads check nearby trees; the Captain only checks big zones &amp; bridges. Higher brains do <em>less</em> geometry work.</div>
+          <div class="card-title"><span class="emoji">⏱️</span> Stagger Higher Levels</div>
+          <div style="font-size:11.6px; color:#334155;">Squads react fast, Platoons every few seconds, Companies &amp; Battalions slower — natural cadence and zero frame spikes.</div>
         </div>
       </div>
     </div>
 
-    <!-- Make It LOOK Like Thinking -->
+    <!-- 5 Free Visual Cues -->
     <div>
       <div class="section-label"><span class="emoji">🎭</span> Make It LOOK Like Thinking (For Free!)</div>
       <div class="think-grid">
         <div class="think-card">
           <div class="tc-ico emoji">🤔</div>
           <div class="tc-title">Think Time</div>
-          <div class="tc-desc">1–3 s pause before acting — slightly longer when the fight is complex.</div>
+          <div class="tc-desc">1–3 s pause before acting — longer when splitting across 2+ tasks.</div>
         </div>
         <div class="think-card">
           <div class="tc-ico emoji">🔭</div>
           <div class="tc-title">Scanning</div>
-          <div class="tc-desc">Officer pans / raises binoculars while weighing options.</div>
+          <div class="tc-desc">Officer pans / raises binoculars while weighing splits.</div>
         </div>
         <div class="think-card">
           <div class="tc-ico emoji">➡️</div>
           <div class="tc-title">Ghost Arrows</div>
-          <div class="tc-desc">Faint arrows over considered routes — then the winner turns solid!</div>
+          <div class="tc-desc">Faint arrows flash over candidate splits → winner turns solid!</div>
         </div>
         <div class="think-card">
           <div class="tc-ico emoji">📻</div>
           <div class="tc-title">Radio Chatter</div>
-          <div class="tc-desc">Pop-up order &amp; report icons show the chain of command talking.</div>
+          <div class="tc-desc">Pop-up 📜 orders &amp; report icons show summaries rolling up.</div>
         </div>
         <div class="think-card">
           <div class="tc-ico emoji">✋</div>
           <div class="tc-title">Glance &amp; Nod</div>
-          <div class="tc-desc">Squads pause a beat to acknowledge orders, then move out.</div>
+          <div class="tc-desc">Units pause a beat to acknowledge orders, then move out.</div>
         </div>
       </div>
     </div>
 
-    <!-- Visual Preview of Ghost Arrows -> Solid Winner -->
-    <div class="diagram-box dark" style="padding: 12px 14px;">
-      <svg viewBox="0 0 680 128" width="100%" height="120" xmlns="http://www.w3.org/2000/svg">
+    <!-- Ghost Arrows Player View SVG -->
+    <div class="diagram-box dark" style="padding: 11px 14px;">
+      <svg viewBox="0 0 680 124" width="100%" height="116" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <marker id="ghArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="gArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b"/>
           </marker>
-          <marker id="winArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <marker id="wArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
             <path d="M 0 1 L 10 5 L 0 9 z" fill="#facc15"/>
           </marker>
         </defs>
-        <text x="16" y="20" fill="#fde68a" font-size="11.5" font-weight="800">🎬 PLAYER VIEW: HOW "THINKING" READS ON SCREEN</text>
+        <text x="16" y="18" fill="#fde68a" font-size="11" font-weight="800">🎬 PLAYER VIEW: WATCHING A COMMANDER WEIGH SPLITS LIVE</text>
 
-        <!-- Step A: Ghost arrows -->
-        <rect x="16" y="32" width="305" height="84" rx="10" fill="#1e293b" stroke="#334155"/>
-        <text x="30" y="50" fill="#cbd5e1" font-size="11" font-weight="700">1. Considering (1–3s pause 🤔 + ghost arrows)</text>
-        <circle cx="52" cy="86" r="8" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-        <path d="M 64 82 Q 140 54, 232 66" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ghArr)"/>
-        <path d="M 64 88 L 232 88" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ghArr)"/>
-        <path d="M 64 94 Q 140 112, 232 104" fill="none" stroke="#64748b" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#ghArr)"/>
-        <text x="244" y="70" fill="#94a3b8" font-size="10">0.78</text>
-        <text x="244" y="92" fill="#94a3b8" font-size="10">0.57</text>
-        <text x="244" y="108" fill="#94a3b8" font-size="10">0.60</text>
+        <rect x="16" y="28" width="305" height="84" rx="10" fill="#1e293b" stroke="#334155"/>
+        <text x="30" y="46" fill="#cbd5e1" font-size="10.5" font-weight="700">1. Weighing candidate splits (1–3s 🤔 + ghost arrows)</text>
+        <circle cx="52" cy="78" r="8" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
+        <path d="M 64 74 Q 140 50, 226 60" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#gArr)"/>
+        <path d="M 64 80 L 226 80" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#gArr)"/>
+        <path d="M 64 86 Q 140 104, 226 98" fill="none" stroke="#64748b" stroke-width="2.2" stroke-dasharray="5 4" marker-end="url(#gArr)"/>
+        <text x="238" y="64" fill="#94a3b8" font-size="9.5">(b) 0.80</text>
+        <text x="238" y="84" fill="#94a3b8" font-size="9.5">(a) 0.72</text>
+        <text x="238" y="102" fill="#94a3b8" font-size="9.5">(c) 0.66</text>
 
-        <!-- Arrow between panels -->
-        <text x="340" y="80" fill="#facc15" font-size="20" font-weight="800" text-anchor="middle">→</text>
+        <text x="340" y="76" fill="#facc15" font-size="20" font-weight="800" text-anchor="middle">→</text>
 
-        <!-- Step B: Winner solid -->
-        <rect x="359" y="32" width="305" height="84" rx="10" fill="#1e293b" stroke="#facc15" stroke-width="1.5"/>
-        <text x="373" y="50" fill="#fde68a" font-size="11" font-weight="700">2. Decided! (Winner turns solid + 📻 order sent)</text>
-        <circle cx="395" cy="86" r="8" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
-        <path d="M 407 82 Q 483 54, 575 66" fill="none" stroke="#facc15" stroke-width="4" marker-end="url(#winArr)"/>
-        <text x="588" y="70" fill="#facc15" font-size="11.5" font-weight="800">0.78 ✅</text>
-        <text x="485" y="104" fill="#cbd5e1" font-size="10" text-anchor="middle">Squads ✋ nod &amp; roll out!</text>
+        <rect x="359" y="28" width="305" height="84" rx="10" fill="#1e293b" stroke="#facc15" stroke-width="1.5"/>
+        <text x="373" y="46" fill="#fde68a" font-size="10.5" font-weight="700">2. Split chosen! (Solid arrows + 📜 Task &amp; Purpose)</text>
+        <circle cx="395" cy="78" r="8" fill="#3b82f6" stroke="#fff" stroke-width="1.5"/>
+        <path d="M 407 74 Q 478 52, 560 60" fill="none" stroke="#facc15" stroke-width="3.5" marker-end="url(#wArr)"/>
+        <path d="M 407 84 Q 478 102, 560 96" fill="none" stroke="#60a5fa" stroke-width="2.8" marker-end="url(#wArr)"/>
+        <text x="572" y="64" fill="#facc15" font-size="10.5" font-weight="800">N. Br ✅</text>
+        <text x="572" y="99" fill="#93c5fd" font-size="10.5" font-weight="800">S. Br + Res</text>
       </svg>
     </div>
   </div>
 
   <div class="page-footer">
-    <span><strong>Dot Lab</strong> — How Each Brain Works</span>
-    <span>Page 10 of 11</span>
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2)</span>
+    <span>Page 11 of 12</span>
   </div>
 </section>
 
-<!-- ==================== PAGE 11: 4 BRAIN TYPES & BUILD LADDER ==================== -->
+<!-- ==================== PAGE 12: 4 BRAIN TYPES & BUILD LADDER ==================== -->
 <section class="page">
   <div class="page-header">
     <div class="ph-left">
-      <span class="ph-num">09–10</span>
-      <h2 class="ph-title">The 4 Brain Types Compared &amp; Build Ladder</h2>
+      <span class="ph-num">11–12</span>
+      <h2 class="ph-title">4 Brain Types Compared &amp; Dot Lab Build Ladder</h2>
     </div>
-    <span class="ph-tag">Design Choices &amp; Roadmap</span>
+    <span class="ph-tag">Design Fit &amp; 5-Step Plan</span>
   </div>
 
   <div class="content">
-    <!-- Section 9: 4 Brain Types Table -->
+    <!-- 4 Brain Types Table -->
     <div>
-      <div class="section-label"><span class="emoji">🧠</span> Section 9 — The 4 Classic Game AI Brain Types</div>
+      <div class="section-label"><span class="emoji">🧠</span> The 4 Classic Game AI Brain Types — Where Our v2 Commander Fits</div>
       <table class="clean-table">
         <thead>
           <tr>
-            <th style="width: 17%;">Brain Type</th>
+            <th style="width: 19%;">Brain Type</th>
             <th style="width: 24%;">Pros</th>
-            <th style="width: 24%;">Cons</th>
-            <th style="width: 35%;">Best Use in Dot Lab</th>
+            <th style="width: 23%;">Cons</th>
+            <th style="width: 34%;">Best Use in Dot Lab (v2)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong><span class="emoji">🔁</span> FSM</strong><br><span style="font-size:10px; color:#64748b;">Finite State Machine</span></td>
-            <td>Super simple, fast, rock-solid predictable reactions.</td>
-            <td>Gets messy if you add too many states &amp; arrows.</td>
-            <td><span class="badge green">Squads (Current)</span> — Move, Hold, Suppress, Assault, Fall Back.</td>
+            <td><strong><span class="emoji">🔁</span> FSM</strong><br><span style="font-size:9.8px; color:#64748b;">Finite State Machine</span></td>
+            <td>Fast, simple, rock-solid instant combat reactions.</td>
+            <td>Gets tangled if you add too many states.</td>
+            <td><span class="badge green">Squads (Keep)</span> — Move, Hold, Suppress, Assault, Fall Back.</td>
           </tr>
           <tr class="winner">
-            <td><strong><span class="emoji">⚖️</span> Utility AI</strong><br><span style="font-size:10px; color:#047857;">Weighted Scoring</span></td>
-            <td>Weighs many trade-offs cleanly; easy to tune &amp; explain; emergent combos.</td>
-            <td>Needs small add-ons (setup, commitment) to plan ahead.</td>
-            <td><span class="badge blue">Officers &amp; Captain (Current Choice)</span> — Tactical &amp; map decisions.</td>
+            <td><strong><span class="emoji">⚖️</span> Utility AI + Splits</strong><br><span style="font-size:9.8px; color:#047857;">+ HTN-like Purpose</span></td>
+            <td>Scales to any rank &amp; any number of tasks; transparent scores; adapts via Purpose.</td>
+            <td>Needs smart pruning so splits stay fast.</td>
+            <td><span class="badge blue">All Commanders (v2 Choice)</span> — Platoon, Company, Battalion.</td>
           </tr>
           <tr>
-            <td><strong><span class="emoji">🌳</span> Behavior Tree</strong><br><span style="font-size:10px; color:#64748b;">Priority Branches</span></td>
-            <td>Great for layered, reusable multi-step routines.</td>
-            <td>Harder to balance competing trade-offs than scoring.</td>
-            <td><span class="badge gold">Later: Detailed Squads</span> — Richer cover, grenade, &amp; clearing habits.</td>
+            <td><strong><span class="emoji">🌳</span> Behavior Tree</strong><br><span style="font-size:9.8px; color:#64748b;">Priority Branches</span></td>
+            <td>Great for rich multi-step local routines.</td>
+            <td>Harder to weigh competing trade-offs cleanly.</td>
+            <td><span class="badge gold">Later: Detailed Squads</span> — Grenades, room clearing, bounding.</td>
           </tr>
           <tr>
-            <td><strong><span class="emoji">🧩</span> GOAP</strong><br><span style="font-size:10px; color:#64748b;">Goal-Oriented Planning</span></td>
-            <td>Automatically chains multi-step plans toward a goal.</td>
-            <td>Slower to run, trickier to debug and keep readable.</td>
-            <td><span class="badge slate">Maybe Later</span> — Company or battalion multi-step operations.</td>
+            <td><strong><span class="emoji">🧩</span> GOAP</strong><br><span style="font-size:9.8px; color:#64748b;">Goal Planning</span></td>
+            <td>Auto-chains multi-step plans toward a goal.</td>
+            <td>Slower, harder to tune and read on screen.</td>
+            <td><span class="badge slate">Not Needed Now</span> — Task + Purpose already handles breakdown cleanly.</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <!-- Section 10: Build Ladder -->
+    <!-- 5-Step Build Ladder -->
     <div>
-      <div class="section-label"><span class="emoji">🪜</span> Section 10 — Build Ladder (Next Steps in Order)</div>
-      <div class="ladder-grid">
+      <div class="section-label"><span class="emoji">🪜</span> Dot Lab Build Ladder — 5 Steps From Today to Battalion</div>
+      <div class="five-col">
         <div class="ladder-step" style="border-top: 4px solid #2563eb;">
-          <div class="ls-num">Step 1</div>
-          <div class="ls-ico emoji">📻</div>
-          <div class="ls-title">Officer ↔ Squad Messages</div>
-          <div class="ls-desc">Show order &amp; report icons live on the map and in the battle timeline.</div>
+          <div class="ls-num" style="color:#2563eb;">Step 1</div>
+          <div class="ls-ico emoji">🧱</div>
+          <div class="ls-title">Generic Commander + 2-Bridge Test</div>
+          <div class="ls-desc">Build the universal split brain &amp; test 1 platoon holding 2 bridges.</div>
         </div>
         <div class="ladder-step" style="border-top: 4px solid #f59e0b;">
           <div class="ls-num" style="color:#d97706;">Step 2</div>
-          <div class="ls-ico emoji">🎖️</div>
-          <div class="ls-title">Off-Map Captain</div>
-          <div class="ls-desc">Add the Captain brain giving clear goals &amp; boundaries to each platoon.</div>
+          <div class="ls-ico emoji">📻</div>
+          <div class="ls-title">Orders &amp; Reports Up/Down</div>
+          <div class="ls-desc">Task + Purpose icons down, rolled-up summaries &amp; radio delay up.</div>
         </div>
         <div class="ladder-step" style="border-top: 4px solid #10b981;">
           <div class="ls-num" style="color:#059669;">Step 3</div>
-          <div class="ls-ico emoji">🔵</div>
-          <div class="ls-title">2–3 Platoons per Captain</div>
-          <div class="ls-desc">Coordinate multiple platoons across different bridges &amp; flanks at once.</div>
+          <div class="ls-ico emoji">🎖️</div>
+          <div class="ls-title">Company Over 2–3 Platoons</div>
+          <div class="ls-desc">Stack the same Commander brain above multiple platoons.</div>
+        </div>
+        <div class="ladder-step" style="border-top: 4px solid #8b5cf6;">
+          <div class="ls-num" style="color:#7c3aed;">Step 4</div>
+          <div class="ls-ico emoji">🏛️</div>
+          <div class="ls-title">Battalion Commander</div>
+          <div class="ls-desc">Stack one more level to run 3 companies across the whole river line.</div>
         </div>
         <div class="ladder-step" style="border-top: 4px solid #ef4444;">
-          <div class="ls-num" style="color:#dc2626;">Step 4</div>
+          <div class="ls-num" style="color:#dc2626;">Step 5</div>
           <div class="ls-ico emoji">💣</div>
-          <div class="ls-title">New Units &amp; Higher Command</div>
-          <div class="ls-desc">Add MG teams, mortars, and higher command layers on top.</div>
+          <div class="ls-title">More Unit Types</div>
+          <div class="ls-desc">Add MG teams, mortars &amp; scouts — plug right into capability scores.</div>
         </div>
       </div>
     </div>
 
-    <!-- Visual Progression Bar SVG -->
-    <div class="diagram-box dark" style="padding: 12px 16px;">
-      <svg viewBox="0 0 680 94" width="100%" height="88" xmlns="http://www.w3.org/2000/svg">
+    <!-- Progression Bar SVG -->
+    <div class="diagram-box dark" style="padding: 10px 14px;">
+      <svg viewBox="0 0 680 86" width="100%" height="80" xmlns="http://www.w3.org/2000/svg">
         <defs>
-          <linearGradient id="progGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <linearGradient id="v2Grad" x1="0%" y1="0%" x2="100%" y2="0%">
             <stop offset="0%" stop-color="#3b82f6"/>
-            <stop offset="45%" stop-color="#f59e0b"/>
-            <stop offset="75%" stop-color="#10b981"/>
+            <stop offset="28%" stop-color="#f59e0b"/>
+            <stop offset="55%" stop-color="#10b981"/>
+            <stop offset="78%" stop-color="#8b5cf6"/>
             <stop offset="100%" stop-color="#ef4444"/>
           </linearGradient>
         </defs>
-        <text x="340" y="18" fill="#f8fafc" font-size="11.5" font-weight="800" text-anchor="middle">🗺️ DOT LAB ROADMAP — BUILDING ONE CLEAN LAYER AT A TIME</text>
-        <rect x="48" y="47" width="584" height="6" rx="3" fill="url(#progGrad)"/>
+        <text x="340" y="16" fill="#f8fafc" font-size="11" font-weight="800" text-anchor="middle">🗺️ v2 ROADMAP — ONE CLEAN LAYER AT A TIME</text>
+        <rect x="44" y="42" width="592" height="6" rx="3" fill="url(#v2Grad)"/>
 
-        <circle cx="48" cy="50" r="11" fill="#10b981" stroke="#fff" stroke-width="2"/>
-        <text x="48" y="54" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">✓</text>
-        <text x="48" y="77" fill="#6ee7b7" font-size="9.5" font-weight="700" text-anchor="middle">NOW: 1 Platoon</text>
+        <circle cx="44" cy="45" r="10" fill="#64748b" stroke="#fff" stroke-width="2"/>
+        <text x="44" y="49" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">•</text>
+        <text x="44" y="71" fill="#94a3b8" font-size="9" font-weight="700" text-anchor="middle">Live (Old Plt)</text>
 
-        <circle cx="194" cy="50" r="11" fill="#2563eb" stroke="#fff" stroke-width="2"/>
-        <text x="194" y="54" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">1</text>
-        <text x="194" y="77" fill="#93c5fd" font-size="9.5" font-weight="700" text-anchor="middle">Radio Icons</text>
+        <circle cx="162" cy="45" r="10" fill="#2563eb" stroke="#fff" stroke-width="2"/>
+        <text x="162" y="49" fill="#fff" font-size="9.5" font-weight="800" text-anchor="middle">1</text>
+        <text x="162" y="71" fill="#93c5fd" font-size="9" font-weight="700" text-anchor="middle">Generic + 2 Br</text>
 
-        <circle cx="340" cy="50" r="11" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
-        <text x="340" y="54" fill="#0f172a" font-size="10" font-weight="800" text-anchor="middle">2</text>
-        <text x="340" y="77" fill="#fde68a" font-size="9.5" font-weight="700" text-anchor="middle">Off-Map Captain</text>
+        <circle cx="281" cy="45" r="10" fill="#f59e0b" stroke="#fff" stroke-width="2"/>
+        <text x="281" y="49" fill="#0f172a" font-size="9.5" font-weight="800" text-anchor="middle">2</text>
+        <text x="281" y="71" fill="#fde68a" font-size="9" font-weight="700" text-anchor="middle">Radio + Rollup</text>
 
-        <circle cx="486" cy="50" r="11" fill="#10b981" stroke="#fff" stroke-width="2"/>
-        <text x="486" y="54" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">3</text>
-        <text x="486" y="77" fill="#6ee7b7" font-size="9.5" font-weight="700" text-anchor="middle">2–3 Platoons</text>
+        <circle cx="399" cy="45" r="10" fill="#10b981" stroke="#fff" stroke-width="2"/>
+        <text x="399" y="49" fill="#fff" font-size="9.5" font-weight="800" text-anchor="middle">3</text>
+        <text x="399" y="71" fill="#6ee7b7" font-size="9" font-weight="700" text-anchor="middle">Company</text>
 
-        <circle cx="632" cy="50" r="11" fill="#ef4444" stroke="#fff" stroke-width="2"/>
-        <text x="632" y="54" fill="#fff" font-size="10" font-weight="800" text-anchor="middle">4</text>
-        <text x="632" y="77" fill="#fca5a5" font-size="9.5" font-weight="700" text-anchor="middle">MGs &amp; Mortars</text>
+        <circle cx="518" cy="45" r="10" fill="#8b5cf6" stroke="#fff" stroke-width="2"/>
+        <text x="518" y="49" fill="#fff" font-size="9.5" font-weight="800" text-anchor="middle">4</text>
+        <text x="518" y="71" fill="#c4b5fd" font-size="9" font-weight="700" text-anchor="middle">Battalion</text>
+
+        <circle cx="636" cy="45" r="10" fill="#ef4444" stroke="#fff" stroke-width="2"/>
+        <text x="636" y="49" fill="#fff" font-size="9.5" font-weight="800" text-anchor="middle">5</text>
+        <text x="636" y="71" fill="#fca5a5" font-size="9" font-weight="700" text-anchor="middle">MGs &amp; Mortars</text>
       </svg>
     </div>
 
     <div class="callout" style="text-align:center;">
-      <strong>🎯 Try the Live Sandbox:</strong> <strong>https://nasoteisoy.github.io/dot-lab/</strong> — Watch Blue vs Red officers score plans live!
+      <strong>📌 Reminder:</strong> The live game at <strong>https://nasoteisoy.github.io/dot-lab/</strong> still runs the earlier platoon-only brain — this v2 guide is the new scalable architecture plan.
     </div>
   </div>
 
   <div class="page-footer">
-    <span><strong>Dot Lab</strong> — How Each Brain Works • Visual Design Guide for Chumi</span>
-    <span>Page 11 of 11</span>
+    <span><strong>Dot Lab</strong> — How Each Brain Works (v2) • Visual Design Guide for Chumi</span>
+    <span>Page 12 of 12</span>
   </div>
 </section>
 
